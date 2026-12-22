@@ -8,29 +8,32 @@
 <meta property="og:title" content="RFID Door Lock: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="Show your card and the door opens. The wrong card gets a red light. Free step by step 3D guide with parts list, wiring and code. Easy level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/rfid-door-lock.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/rfid-door-lock.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/rfid-door-lock.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/rfid-door-lock.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"RFID Door Lock","description":"You build a small model door with a lock. A card reader looks at your card. The right card opens the lock for 4 seconds, a wrong card makes it beep.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Half breadboard (400 holes)"},{"@type":"HowToSupply","name":"Card reader RFID-RC522 with card and key tag"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"LEDs: green and red"},{"@type":"HowToSupply","name":"Resistor 220 ohm"},{"@type":"HowToSupply","name":"Active buzzer 5 V"},{"@type":"HowToSupply","name":"Cardboard for a small door"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Put the boards on the table","text":"Put the boards on the table"},{"@type":"HowToStep","name":"Connect the card reader","text":"Seven wires. The names are printed on the blue board."},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Read the number of your card","text":"Every card has its own number. We need it for the lock."},{"@type":"HowToStep","name":"Build the door and glue the servo","text":"Build the door and glue the servo"},{"@type":"HowToStep","name":"Turn the servo to its start position","text":"First we turn the servo to the open angle. Then we put on the arm."},{"@type":"HowToStep","name":"Put on the arm: this is the lock","text":"Put on the arm: this is the lock"},{"@type":"HowToStep","name":"Add the lights and the buzzer","text":"Add the lights and the buzzer"},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Test your lock","text":"Test your lock"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>RFID Door Lock</h1><p>You build a small model door with a lock. A card reader looks at your card. The right card opens the lock for 4 seconds, a wrong card makes it beep.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Half breadboard (400 holes): Small holes that connect parts without solder.</li><li>1 x Card reader RFID-RC522 with card and key tag: Buy it with the pins already soldered. A white card and a blue key tag are in the bag.</li><li>1 x Servo motor SG90: It is the lock.</li><li>2 x LEDs: green and red: Open and wrong.</li><li>2 x Resistor 220 ohm: One for each light.</li><li>1 x Active buzzer 5 V: It beeps. Buy an active buzzer.</li><li>1 x Cardboard for a small door: About 20 x 20 cm, thick.</li><li>17 x Jumper wires: 7 wires pin to hole and 10 wires pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Put the boards on the table</h3><p></p></li><li><h3>Connect the card reader</h3><p>Seven wires. The names are printed on the blue board.</p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Read the number of your card</h3><p>Every card has its own number. We need it for the lock.</p></li><li><h3>Build the door and glue the servo</h3><p></p></li><li><h3>Turn the servo to its start position</h3><p>First we turn the servo to the open angle. Then we put on the arm.</p></li><li><h3>Put on the arm: this is the lock</h3><p></p></li><li><h3>Add the lights and the buzzer</h3><p></p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Test your lock</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/rfid-door-lock.js?mxz629ai"></script>
-<script src="../data/rfid-door-lock.code.js?mxz629ai"></script>
-<script src="../data/rfid-door-lock.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/rfid-door-lock.js?mxz6xbmj"></script>
+<script src="../data/rfid-door-lock.code.js?mxz6xbmj"></script>
+<script src="../data/rfid-door-lock.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

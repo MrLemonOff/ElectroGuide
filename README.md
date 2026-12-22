@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://mrlemonoff.github.io/ElectroGuide/"><b>Open ElectroGuide: mrlemonoff.github.io/ElectroGuide</b></a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1746D1"></a>
   <img alt="20 projects" src="https://img.shields.io/badge/projects-20-1F9D55">
   <img alt="Arduino C++" src="https://img.shields.io/badge/code-Arduino%20C%2B%2B-00818A">
@@ -44,9 +48,11 @@
 
 ## Quick start
 
-**On your computer:** download the folder and double-click **start.bat** (Windows), or open **index.html** in Chrome, Edge or Firefox.
+**On the internet:** open <https://mrlemonoff.github.io/ElectroGuide/>. It works on a computer and on a phone.
 
-**On the internet:** it is a normal static website. Put the folder on GitHub Pages or any web host and it works.
+**On your computer, without internet:** download the folder and double-click **start.bat** (Windows), or open **index.html** in Chrome, Edge or Firefox.
+
+**On your own website:** it is a normal static website. Put the folder on any web host and it works.
 
 ## Projects
 
@@ -96,7 +102,7 @@ PinPlay does not have every part yet, so some files use another part. The parts 
 - **Progress bar.** The home page shows how far you are in every project you started.
 - **Private.** The ticks are saved only in your browser. There is no server and no account.
 - **Help when it does not work.** Many steps have a list with problems and answers.
-- **Three languages.** English, French and Arabic (right to left). The page starts in the language of your browser, and the menu at the top changes it.
+- **Three languages.** English, French and Arabic (right to left). The page starts in the language of your browser, and the menu in the top right corner changes it.
 - **Try it on the screen first.** Download any project, or only its parts, and open it in PinPlay.
 - **Search.** Type a part you have, for example "servo", and see what you can build.
 - Works on phones, in light and dark mode, and with the keyboard.

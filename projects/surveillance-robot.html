@@ -8,29 +8,32 @@
 <meta property="og:title" content="Surveillance Robot: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="A robot with a camera. Drive it from your phone and see what it sees. Free step by step 3D guide with parts list, wiring and code. Extreme level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/surveillance-robot.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/surveillance-robot.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/surveillance-robot.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/surveillance-robot.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Surveillance Robot","description":"One small board has the camera, the Wi-Fi and the brain. The robot makes its own Wi-Fi. You connect your phone, open a page and drive. You need no internet and no app, and the video stays between robot and phone.","supply":[{"@type":"HowToSupply","name":"Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel"},{"@type":"HowToSupply","name":"Motor driver L298N"},{"@type":"HowToSupply","name":"Battery box for 6 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"ESP32-CAM with camera and with the USB board (ESP32-CAM-MB)"},{"@type":"HowToSupply","name":"USB board ESP32-CAM-MB + micro USB cable"},{"@type":"HowToSupply","name":"Phone with Wi-Fi"},{"@type":"HowToSupply","name":"Small piece of strong cardboard"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Build the body","text":"Left and right always mean: you look at the robot from behind."},{"@type":"HowToStep","name":"Put the boards on the body","text":"Put the boards on the body"},{"@type":"HowToStep","name":"Connect the motors","text":"Two wires from every motor. Loosen the screw, push the wire in, close the screw."},{"@type":"HowToStep","name":"Connect the power","text":"The batteries feed the driver. The driver feeds the motors and the camera board."},{"@type":"HowToStep","name":"Put the camera on its USB board","text":"First we send the code on the table. Later the camera goes on the robot."},{"@type":"HowToStep","name":"Get the app and the ESP32 boards","text":"The app does not know this board yet. We add it one time."},{"@type":"HowToStep","name":"Send the code","text":"Choose your own Wi-Fi password. Then nobody else can drive your robot or see the video."},{"@type":"HowToStep","name":"Put the camera on the robot","text":"Put the camera on the robot"},{"@type":"HowToStep","name":"Connect the camera board","text":"Two wires for power, four wires for the motors."},{"@type":"HowToStep","name":"Connect your phone","text":"Put the robot on a book, the wheels in the air."},{"@type":"HowToStep","name":"Go on patrol","text":"Go on patrol"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Surveillance Robot</h1><p>One small board has the camera, the Wi-Fi and the brain. The robot makes its own Wi-Fi. You connect your phone, open a page and drive. You need no internet and no app, and the video stays between robot and phone.</p><h2>Parts</h2><ul><li>1 x Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel: Its name in shops is 2WD robot car chassis. Buy motors with wires already on them, so you do not solder.</li><li>1 x Motor driver L298N: The Arduino is too weak for motors. This board gives them the power.</li><li>1 x Battery box for 6 AA, with switch: 9 volt for the motors and the board.</li><li>6 x AA batteries: All the same type, all full. Never mix old and new.</li><li>1 x ESP32-CAM with camera and with the USB board (ESP32-CAM-MB): Buy the set with the USB board. Without it you cannot send the code easily.</li><li>1 x USB board ESP32-CAM-MB + micro USB cable: The camera sits on it when you send the code. It is in the set.</li><li>1 x Phone with Wi-Fi: iPhone or Android, both work.</li><li>1 x Small piece of strong cardboard: It holds the camera.</li><li>6 x Jumper wires: 4 wires hole to hole, and 2 wires pin to hole for the screws.</li></ul><h2>Build</h2><ol><li><h3>Build the body</h3><p>Left and right always mean: you look at the robot from behind.</p></li><li><h3>Put the boards on the body</h3><p></p></li><li><h3>Connect the motors</h3><p>Two wires from every motor. Loosen the screw, push the wire in, close the screw.</p></li><li><h3>Connect the power</h3><p>The batteries feed the driver. The driver feeds the motors and the camera board.</p></li><li><h3>Put the camera on its USB board</h3><p>First we send the code on the table. Later the camera goes on the robot.</p></li><li><h3>Get the app and the ESP32 boards</h3><p>The app does not know this board yet. We add it one time.</p></li><li><h3>Send the code</h3><p>Choose your own Wi-Fi password. Then nobody else can drive your robot or see the video.</p></li><li><h3>Put the camera on the robot</h3><p></p></li><li><h3>Connect the camera board</h3><p>Two wires for power, four wires for the motors.</p></li><li><h3>Connect your phone</h3><p>Put the robot on a book, the wheels in the air.</p></li><li><h3>Go on patrol</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/surveillance-robot.js?mxz629ai"></script>
-<script src="../data/surveillance-robot.code.js?mxz629ai"></script>
-<script src="../data/surveillance-robot.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/surveillance-robot.js?mxz6xbmj"></script>
+<script src="../data/surveillance-robot.code.js?mxz6xbmj"></script>
+<script src="../data/surveillance-robot.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

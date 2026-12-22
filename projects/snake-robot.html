@@ -8,29 +8,32 @@
 <meta property="og:title" content="Snake Robot: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="Eight servos in a line. It moves in waves, like a real snake. Free step by step 3D guide with parts list, wiring and code. Extreme level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/snake-robot.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/snake-robot.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/snake-robot.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/snake-robot.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Snake Robot","description":"A snake has no legs. It makes a wave with its body, and small wheels let it slide forward but not to the side. You build eight joints in a row, and one small formula moves them all.","supply":[{"@type":"HowToSupply","name":"Arduino Nano + USB cable"},{"@type":"HowToSupply","name":"Mini breadboard (170 holes)"},{"@type":"HowToSupply","name":"Servo driver PCA9685 (16 channels)"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Servo extension cables, 30 cm"},{"@type":"HowToSupply","name":"Small wheels with axles (toy wheels, about 1.5 cm)"},{"@type":"HowToSupply","name":"Small wagon: strong cardboard 8 x 17 cm, 2 wheels, 1 ball wheel"},{"@type":"HowToSupply","name":"Strong plastic strips, 3.5 x 1 cm (old card)"},{"@type":"HowToSupply","name":"Battery box for 4 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"9 volt battery with clip and wires"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Build the wagon","text":"The wagon is the tail. It carries everything heavy."},{"@type":"HowToStep","name":"Connect the servo driver","text":"Connect the servo driver"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Send the start program","text":"This program holds all servos in the middle. We need it for every joint."},{"@type":"HowToStep","name":"Glue the wheels under the servos","text":"Glue the wheels under the servos"},{"@type":"HowToStep","name":"Joints 1 and 2","text":"Every joint: put the servo, plug it in, turn it to the middle, put on the strip."},{"@type":"HowToStep","name":"Joints 3 and 4","text":"Joints 3 and 4"},{"@type":"HowToStep","name":"Joints 5 and 6","text":"Joints 5 and 6"},{"@type":"HowToStep","name":"Joints 7 and 8","text":"Joints 7 and 8"},{"@type":"HowToStep","name":"Send the real code","text":"Fix the cables with small loops of tape on the strips. Leave them loose, so the snake can bend."},{"@type":"HowToStep","name":"Let it crawl","text":"Put the snake on a smooth table or floor. On a thick carpet the wheels cannot roll."}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Snake Robot</h1><p>A snake has no legs. It makes a wave with its body, and small wheels let it slide forward but not to the side. You build eight joints in a row, and one small formula moves them all.</p><h2>Parts</h2><ul><li>1 x Arduino Nano + USB cable: A small Arduino. Buy it with the pins already soldered.</li><li>1 x Mini breadboard (170 holes): Small holes that connect parts without solder.</li><li>1 x Servo driver PCA9685 (16 channels): It moves up to 16 servos with only 2 wires from the Arduino.</li><li>8 x Servo motor SG90: One for every joint.</li><li>4 x Servo extension cables, 30 cm: For the servos far away from the wagon.</li><li>8 pairs x Small wheels with axles (toy wheels, about 1.5 cm): They must turn very easily. A rubber ring makes them better.</li><li>1 x Small wagon: strong cardboard 8 x 17 cm, 2 wheels, 1 ball wheel: It carries the batteries and the boards.</li><li>7 x Strong plastic strips, 3.5 x 1 cm (old card): Cut them from an old plastic card. They connect the servos.</li><li>1 x Battery box for 4 AA, with switch: Power for the servos.</li><li>4 x AA batteries: Alkaline or rechargeable. Never mix old and new batteries.</li><li>1 x 9 volt battery with clip and wires: Power for the small Arduino.</li><li>4 x Jumper wires: 4 wires pin to hole.</li></ul><h2>Build</h2><ol><li><h3>Build the wagon</h3><p>The wagon is the tail. It carries everything heavy.</p></li><li><h3>Connect the servo driver</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Send the start program</h3><p>This program holds all servos in the middle. We need it for every joint.</p></li><li><h3>Glue the wheels under the servos</h3><p></p></li><li><h3>Joints 1 and 2</h3><p>Every joint: put the servo, plug it in, turn it to the middle, put on the strip.</p></li><li><h3>Joints 3 and 4</h3><p></p></li><li><h3>Joints 5 and 6</h3><p></p></li><li><h3>Joints 7 and 8</h3><p></p></li><li><h3>Send the real code</h3><p>Fix the cables with small loops of tape on the strips. Leave them loose, so the snake can bend.</p></li><li><h3>Let it crawl</h3><p>Put the snake on a smooth table or floor. On a thick carpet the wheels cannot roll.</p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/snake-robot.js?mxz629ai"></script>
-<script src="../data/snake-robot.code.js?mxz629ai"></script>
-<script src="../data/snake-robot.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/snake-robot.js?mxz6xbmj"></script>
+<script src="../data/snake-robot.code.js?mxz6xbmj"></script>
+<script src="../data/snake-robot.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

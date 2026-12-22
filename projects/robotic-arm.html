@@ -8,29 +8,32 @@
 <meta property="og:title" content="Robotic Arm: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="An arm with four motors. You move it with four knobs and it picks up things. Free step by step 3D guide with parts list, wiring and code. Hard level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/robotic-arm.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/robotic-arm.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/robotic-arm.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/robotic-arm.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Robotic Arm","description":"One servo turns the base, one moves the shoulder, one the elbow and one closes the hand. You turn a knob and the arm follows. It can pick up a small cube and put it somewhere else.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Half breadboard (400 holes)"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Potentiometer 10 k (knob) for breadboards"},{"@type":"HowToSupply","name":"Battery box for 4 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"Big wooden sticks (ice cream sticks, 2 cm wide)"},{"@type":"HowToSupply","name":"Small strong box, about 7 x 5 x 4 cm"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Put the boards on the table","text":"We use two power lines. The line behind is 5V from the Arduino, for the knobs. The line in front is battery power, for the servos."},{"@type":"HowToStep","name":"Knob 1: base","text":"Every knob has three legs: minus, signal, plus."},{"@type":"HowToStep","name":"Knob 2: shoulder","text":"Knob 2: shoulder"},{"@type":"HowToStep","name":"Knob 3: elbow","text":"Knob 3: elbow"},{"@type":"HowToStep","name":"Knob 4: gripper","text":"Knob 4: gripper"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Send the start program","text":"This program holds the servos in the middle. We need it for every joint. Do it only one time, it stays in the Arduino."},{"@type":"HowToStep","name":"Joint 1: the base","text":"Every joint is the same: put the servo, connect it, turn it to the middle, then put on the next piece."},{"@type":"HowToStep","name":"Joint 2: the shoulder","text":"Joint 2: the shoulder"},{"@type":"HowToStep","name":"Joint 3: the elbow","text":"Joint 3: the elbow"},{"@type":"HowToStep","name":"Joint 4: the gripper","text":"Joint 4: the gripper"},{"@type":"HowToStep","name":"Send the real code","text":"Turn all four knobs to the middle first."},{"@type":"HowToStep","name":"Move your arm","text":"Move your arm"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Robotic Arm</h1><p>One servo turns the base, one moves the shoulder, one the elbow and one closes the hand. You turn a knob and the arm follows. It can pick up a small cube and put it somewhere else.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Half breadboard (400 holes): Small holes that connect parts without solder.</li><li>4 x Servo motor SG90: Base, shoulder, elbow and gripper.</li><li>4 x Potentiometer 10 k (knob) for breadboards: You turn it and the Arduino gets a number from 0 to 1023.</li><li>1 x Battery box for 4 AA, with switch: undefined</li><li>4 x AA batteries: Alkaline or rechargeable. Never mix old and new batteries.</li><li>6 x Big wooden sticks (ice cream sticks, 2 cm wide): For the arm and the fingers. Strong cardboard also works.</li><li>1 x Small strong box, about 7 x 5 x 4 cm: The foot. Put stones inside so the arm does not fall.</li><li>27 x Jumper wires: All pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Put the boards on the table</h3><p>We use two power lines. The line behind is 5V from the Arduino, for the knobs. The line in front is battery power, for the servos.</p></li><li><h3>Knob 1: base</h3><p>Every knob has three legs: minus, signal, plus.</p></li><li><h3>Knob 2: shoulder</h3><p></p></li><li><h3>Knob 3: elbow</h3><p></p></li><li><h3>Knob 4: gripper</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Send the start program</h3><p>This program holds the servos in the middle. We need it for every joint. Do it only one time, it stays in the Arduino.</p></li><li><h3>Joint 1: the base</h3><p>Every joint is the same: put the servo, connect it, turn it to the middle, then put on the next piece.</p></li><li><h3>Joint 2: the shoulder</h3><p></p></li><li><h3>Joint 3: the elbow</h3><p></p></li><li><h3>Joint 4: the gripper</h3><p></p></li><li><h3>Send the real code</h3><p>Turn all four knobs to the middle first.</p></li><li><h3>Move your arm</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/robotic-arm.js?mxz629ai"></script>
-<script src="../data/robotic-arm.code.js?mxz629ai"></script>
-<script src="../data/robotic-arm.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/robotic-arm.js?mxz6xbmj"></script>
+<script src="../data/robotic-arm.code.js?mxz6xbmj"></script>
+<script src="../data/robotic-arm.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

@@ -8,29 +8,32 @@
 <meta property="og:title" content="Maze Solver Robot: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="Put it in a maze. It finds the way out with three distance sensors. Free step by step 3D guide with parts list, wiring and code. Hard level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/maze-solver-robot.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/maze-solver-robot.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/maze-solver-robot.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/maze-solver-robot.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Maze Solver Robot","description":"The robot has three pairs of eyes: front, left and right. It uses an old trick: always keep your hand on the left wall. With this rule you find the way out of every simple maze.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Mini breadboard (170 holes)"},{"@type":"HowToSupply","name":"Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel"},{"@type":"HowToSupply","name":"Motor driver L298N"},{"@type":"HowToSupply","name":"Battery box for 6 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"Distance sensor HC-SR04"},{"@type":"HowToSupply","name":"Cardboard for the walls, 12 cm high"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Build the body","text":"Left and right always mean: you look at the robot from behind."},{"@type":"HowToStep","name":"Put the boards on the body","text":"Put the boards on the body"},{"@type":"HowToStep","name":"Connect the motors","text":"Two wires from every motor. Loosen the screw, push the wire in, close the screw."},{"@type":"HowToStep","name":"Connect the power","text":"The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts."},{"@type":"HowToStep","name":"Connect the driver with the Arduino","text":"Six wires tell the driver: how fast, and in which direction."},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Test the motors","text":"We test now, before we add more parts. Put the robot on a book: the wheels must be in the air."},{"@type":"HowToStep","name":"Put on the three eyes","text":"Put on the three eyes"},{"@type":"HowToStep","name":"Connect the front sensor","text":"Four wires for every sensor. The colours help you to find mistakes."},{"@type":"HowToStep","name":"Connect the left sensor","text":"Connect the left sensor"},{"@type":"HowToStep","name":"Connect the right sensor","text":"Connect the right sensor"},{"@type":"HowToStep","name":"Test the eyes","text":"Test the eyes"},{"@type":"HowToStep","name":"Teach it to turn 90 degrees","text":"The robot has no compass. It turns for a certain time. We must find this time."},{"@type":"HowToStep","name":"Send the real code","text":"Write your TURN_TIME in this program too."},{"@type":"HowToStep","name":"Solve the maze","text":"Build the maze on a flat floor. All ways are 35 cm wide."}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Maze Solver Robot</h1><p>The robot has three pairs of eyes: front, left and right. It uses an old trick: always keep your hand on the left wall. With this rule you find the way out of every simple maze.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Mini breadboard (170 holes): It gives 5V and minus to more than one part.</li><li>1 x Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel: Its name in shops is 2WD robot car chassis. Buy motors with wires already on them, so you do not solder.</li><li>1 x Motor driver L298N: The Arduino is too weak for motors. This board gives them the power.</li><li>1 x Battery box for 6 AA, with switch: 9 volt for the motors and the board.</li><li>6 x AA batteries: All the same type, all full. Never mix old and new.</li><li>3 x Distance sensor HC-SR04: Front, left and right.</li><li>1 x Cardboard for the walls, 12 cm high: The ways must be 35 cm wide.</li><li>22 x Jumper wires: 4 wires pin to pin and 18 wires pin to hole.</li></ul><h2>Build</h2><ol><li><h3>Build the body</h3><p>Left and right always mean: you look at the robot from behind.</p></li><li><h3>Put the boards on the body</h3><p></p></li><li><h3>Connect the motors</h3><p>Two wires from every motor. Loosen the screw, push the wire in, close the screw.</p></li><li><h3>Connect the power</h3><p>The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts.</p></li><li><h3>Connect the driver with the Arduino</h3><p>Six wires tell the driver: how fast, and in which direction.</p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Test the motors</h3><p>We test now, before we add more parts. Put the robot on a book: the wheels must be in the air.</p></li><li><h3>Put on the three eyes</h3><p></p></li><li><h3>Connect the front sensor</h3><p>Four wires for every sensor. The colours help you to find mistakes.</p></li><li><h3>Connect the left sensor</h3><p></p></li><li><h3>Connect the right sensor</h3><p></p></li><li><h3>Test the eyes</h3><p></p></li><li><h3>Teach it to turn 90 degrees</h3><p>The robot has no compass. It turns for a certain time. We must find this time.</p></li><li><h3>Send the real code</h3><p>Write your TURN_TIME in this program too.</p></li><li><h3>Solve the maze</h3><p>Build the maze on a flat floor. All ways are 35 cm wide.</p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/maze-solver-robot.js?mxz629ai"></script>
-<script src="../data/maze-solver-robot.code.js?mxz629ai"></script>
-<script src="../data/maze-solver-robot.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/maze-solver-robot.js?mxz6xbmj"></script>
+<script src="../data/maze-solver-robot.code.js?mxz6xbmj"></script>
+<script src="../data/maze-solver-robot.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

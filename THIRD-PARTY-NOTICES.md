@@ -2,7 +2,7 @@
 
 ## three.js r147
 
-Files: `lib/three.min.js`, `lib/OrbitControls.js`. Source: <https://github.com/mrdoob/three.js>
+Files: `lib/three.min.js`, `lib/OrbitControls.js`. Source: <https://github.com/mrdoob/three.js>. The comments in these two files were removed. Their license is here:
 
 ```
 The MIT License

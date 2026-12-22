@@ -8,29 +8,32 @@
 <meta property="og:title" content="Line Follower Robot: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="Draw a black line on the floor. The robot follows it alone. Free step by step 3D guide with parts list, wiring and code. Medium level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/line-follower-robot.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/line-follower-robot.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/line-follower-robot.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/line-follower-robot.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Line Follower Robot","description":"Three small eyes look at the floor. White gives light back, black does not. So the robot always knows where the line is, and it follows it.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Mini breadboard (170 holes)"},{"@type":"HowToSupply","name":"Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel"},{"@type":"HowToSupply","name":"Motor driver L298N"},{"@type":"HowToSupply","name":"Battery box for 6 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"Line sensor module TCRT5000 (or IR module)"},{"@type":"HowToSupply","name":"Spacers and screws M3"},{"@type":"HowToSupply","name":"Black electrical tape and white paper"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Build the body","text":"Left and right always mean: you look at the robot from behind."},{"@type":"HowToStep","name":"Put the boards on the body","text":"Put the boards on the body"},{"@type":"HowToStep","name":"Connect the motors","text":"Two wires from every motor. Loosen the screw, push the wire in, close the screw."},{"@type":"HowToStep","name":"Connect the power","text":"The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts."},{"@type":"HowToStep","name":"Connect the driver with the Arduino","text":"Six wires tell the driver: how fast, and in which direction."},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Test the motors","text":"We test now, before we add more parts. Put the robot on a book: the wheels must be in the air."},{"@type":"HowToStep","name":"Put the three eyes under the front","text":"The eyes look down. They must be about 1 cm over the floor."},{"@type":"HowToStep","name":"Connect the left sensor","text":"We look at the robot from the front now, because the pins are there."},{"@type":"HowToStep","name":"Connect the middle sensor","text":"Connect the middle sensor"},{"@type":"HowToStep","name":"Connect the right sensor","text":"Connect the right sensor"},{"@type":"HowToStep","name":"Tune the eyes","text":"Every floor is different, so we teach the eyes your black and your white."},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Follow the line","text":"Make a track with black tape on white paper. No sharp corners the first time."}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Line Follower Robot</h1><p>Three small eyes look at the floor. White gives light back, black does not. So the robot always knows where the line is, and it follows it.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Mini breadboard (170 holes): It gives 5V and minus to more than one part.</li><li>1 x Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel: Its name in shops is 2WD robot car chassis. Buy motors with wires already on them, so you do not solder.</li><li>1 x Motor driver L298N: The Arduino is too weak for motors. This board gives them the power.</li><li>1 x Battery box for 6 AA, with switch: 9 volt for the motors and the board.</li><li>6 x AA batteries: All the same type, all full. Never mix old and new.</li><li>3 x Line sensor module TCRT5000 (or IR module): One black and one blue small eye, 3 or 4 pins, and a small screw to tune it.</li><li>3 x Spacers and screws M3: They hold the sensors about 1 cm over the floor.</li><li>1 x Black electrical tape and white paper: For the track. The line must be about 2 cm wide.</li><li>19 x Jumper wires: 4 wires pin to pin and 15 wires pin to hole.</li></ul><h2>Build</h2><ol><li><h3>Build the body</h3><p>Left and right always mean: you look at the robot from behind.</p></li><li><h3>Put the boards on the body</h3><p></p></li><li><h3>Connect the motors</h3><p>Two wires from every motor. Loosen the screw, push the wire in, close the screw.</p></li><li><h3>Connect the power</h3><p>The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts.</p></li><li><h3>Connect the driver with the Arduino</h3><p>Six wires tell the driver: how fast, and in which direction.</p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Test the motors</h3><p>We test now, before we add more parts. Put the robot on a book: the wheels must be in the air.</p></li><li><h3>Put the three eyes under the front</h3><p>The eyes look down. They must be about 1 cm over the floor.</p></li><li><h3>Connect the left sensor</h3><p>We look at the robot from the front now, because the pins are there.</p></li><li><h3>Connect the middle sensor</h3><p></p></li><li><h3>Connect the right sensor</h3><p></p></li><li><h3>Tune the eyes</h3><p>Every floor is different, so we teach the eyes your black and your white.</p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Follow the line</h3><p>Make a track with black tape on white paper. No sharp corners the first time.</p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/line-follower-robot.js?mxz629ai"></script>
-<script src="../data/line-follower-robot.code.js?mxz629ai"></script>
-<script src="../data/line-follower-robot.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/line-follower-robot.js?mxz6xbmj"></script>
+<script src="../data/line-follower-robot.code.js?mxz6xbmj"></script>
+<script src="../data/line-follower-robot.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

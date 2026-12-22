@@ -8,29 +8,32 @@
 <meta property="og:title" content="Solar Tracking System: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="A solar panel that turns to the sun, like a sunflower. Free step by step 3D guide with parts list, wiring and code. Medium level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/solar-tracking-system.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/solar-tracking-system.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/solar-tracking-system.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/solar-tracking-system.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Solar Tracking System","description":"Two light sensors sit on the left and right side of a small solar panel. If the left side has more light, the panel turns left. So it always looks at the sun, and it gives more power.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Half breadboard (400 holes)"},{"@type":"HowToSupply","name":"Small solar panel, 5 or 6 V, about 9 x 6 cm, with wires"},{"@type":"HowToSupply","name":"Light sensor module KY-018 (3 pins)"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Resistor 10 k ohm"},{"@type":"HowToSupply","name":"Strong cardboard box (8 cm high)"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Put the boards on the table","text":"Put the boards on the table"},{"@type":"HowToStep","name":"Build the foot","text":"Build the foot"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Turn the servo to its start position","text":"A servo has an angle. We send a very small program that turns it to the start angle. Only after that you put the white arm on it."},{"@type":"HowToStep","name":"Put on the panel","text":"Put on the panel"},{"@type":"HowToStep","name":"Add the light sensors","text":"The two sensors look a little to the outside. So each one sees more light from its own side."},{"@type":"HowToStep","name":"Measure the power of the panel","text":"The panel can give more than 5V. Two resistors cut the voltage in half, so the Arduino is safe."},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Follow the light","text":"Follow the light"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Solar Tracking System</h1><p>Two light sensors sit on the left and right side of a small solar panel. If the left side has more light, the panel turns left. So it always looks at the sun, and it gives more power.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Half breadboard (400 holes): Small holes that connect parts without solder.</li><li>1 x Small solar panel, 5 or 6 V, about 9 x 6 cm, with wires: It must be light. Not more than 6 volt.</li><li>2 x Light sensor module KY-018 (3 pins): The resistor is already on it.</li><li>1 x Servo motor SG90: It turns the panel left and right.</li><li>2 x Resistor 10 k ohm: They make the panel voltage smaller, so the Arduino can read it. Colours: brown, black, orange.</li><li>1 x Strong cardboard box (8 cm high): The foot. Put a stone inside, so it does not fall.</li><li>12 x Jumper wires: 6 wires pin to hole and 6 wires pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Put the boards on the table</h3><p></p></li><li><h3>Build the foot</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Turn the servo to its start position</h3><p>A servo has an angle. We send a very small program that turns it to the start angle. Only after that you put the white arm on it.</p></li><li><h3>Put on the panel</h3><p></p></li><li><h3>Add the light sensors</h3><p>The two sensors look a little to the outside. So each one sees more light from its own side.</p></li><li><h3>Measure the power of the panel</h3><p>The panel can give more than 5V. Two resistors cut the voltage in half, so the Arduino is safe.</p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Follow the light</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/solar-tracking-system.js?mxz629ai"></script>
-<script src="../data/solar-tracking-system.code.js?mxz629ai"></script>
-<script src="../data/solar-tracking-system.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/solar-tracking-system.js?mxz6xbmj"></script>
+<script src="../data/solar-tracking-system.code.js?mxz6xbmj"></script>
+<script src="../data/solar-tracking-system.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

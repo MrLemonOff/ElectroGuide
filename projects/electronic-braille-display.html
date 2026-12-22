@@ -8,29 +8,32 @@
 <meta property="og:title" content="Electronic Braille Display: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="Six moving dots that show letters for the fingers of blind people. Free step by step 3D guide with parts list, wiring and code. Mad Scientist level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/electronic-braille-display.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/electronic-braille-display.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/electronic-braille-display.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/electronic-braille-display.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Electronic Braille Display","description":"Braille is an alphabet for the fingers. Every letter has up to six dots. In this machine six small motors lift six dots. You type a word on the computer and read it with your finger, letter by letter.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Servo driver PCA9685 (16 channels)"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Mini breadboard (170 holes)"},{"@type":"HowToSupply","name":"Push button, 4 legs"},{"@type":"HowToSupply","name":"Battery box for 4 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"Round wooden sticks, 8 mm thick, 3.5 cm long"},{"@type":"HowToSupply","name":"Foam board or strong cardboard, 5 mm, A3 size"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Put the boards on the table","text":"Put the boards on the table"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Send the start program","text":"It turns every servo to the start angle: all dots down."},{"@type":"HowToStep","name":"Build the box","text":"Build the box"},{"@type":"HowToStep","name":"Servos for dot 1 and dot 4","text":"Every servo lies on its side. The round wheel looks to you and is near the middle for the left ones."},{"@type":"HowToStep","name":"Servos for dot 2 and dot 5","text":"Servos for dot 2 and dot 5"},{"@type":"HowToStep","name":"Servos for dot 3 and dot 6","text":"Servos for dot 3 and dot 6"},{"@type":"HowToStep","name":"Put on the six arms","text":"First all servos go to the start angle."},{"@type":"HowToStep","name":"The lid and the dots","text":"The lid and the dots"},{"@type":"HowToStep","name":"The two buttons","text":"The two buttons"},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Read your first word","text":"Read your first word"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Electronic Braille Display</h1><p>Braille is an alphabet for the fingers. Every letter has up to six dots. In this machine six small motors lift six dots. You type a word on the computer and read it with your finger, letter by letter.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It knows the dots of all 26 letters.</li><li>1 x Servo driver PCA9685 (16 channels): It moves up to 16 servos with only 2 wires from the Arduino.</li><li>6 x Servo motor SG90: One for every dot.</li><li>1 x Mini breadboard (170 holes): For the two buttons.</li><li>2 x Push button, 4 legs: Next letter and letter before.</li><li>1 x Battery box for 4 AA, with switch: Power for the servos.</li><li>4 x AA batteries: Alkaline or rechargeable. Never mix old and new batteries.</li><li>6 x Round wooden sticks, 8 mm thick, 3.5 cm long: These are the dots. Make the top round and smooth with sandpaper.</li><li>1 x Foam board or strong cardboard, 5 mm, A3 size: For the box.</li><li>8 x Jumper wires: 4 wires pin to hole and 4 wires pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Put the boards on the table</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Send the start program</h3><p>It turns every servo to the start angle: all dots down.</p></li><li><h3>Build the box</h3><p></p></li><li><h3>Servos for dot 1 and dot 4</h3><p>Every servo lies on its side. The round wheel looks to you and is near the middle for the left ones.</p></li><li><h3>Servos for dot 2 and dot 5</h3><p></p></li><li><h3>Servos for dot 3 and dot 6</h3><p></p></li><li><h3>Put on the six arms</h3><p>First all servos go to the start angle.</p></li><li><h3>The lid and the dots</h3><p></p></li><li><h3>The two buttons</h3><p></p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Read your first word</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/electronic-braille-display.js?mxz629ai"></script>
-<script src="../data/electronic-braille-display.code.js?mxz629ai"></script>
-<script src="../data/electronic-braille-display.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/electronic-braille-display.js?mxz6xbmj"></script>
+<script src="../data/electronic-braille-display.code.js?mxz6xbmj"></script>
+<script src="../data/electronic-braille-display.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>

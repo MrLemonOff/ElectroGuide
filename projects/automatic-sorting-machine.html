@@ -8,29 +8,32 @@
 <meta property="og:title" content="Automatic Sorting Machine: 3D step by step guide | ElectroGuide">
 <meta property="og:description" content="It looks at the colour of every candy and drops it in the right cup. Free step by step 3D guide with parts list, wiring and code. Hard level.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../img/automatic-sorting-machine.webp">
+<meta property="og:url" content="https://mrlemonoff.github.io/ElectroGuide/projects/automatic-sorting-machine.html">
+<meta property="og:image" content="https://mrlemonoff.github.io/ElectroGuide/img/automatic-sorting-machine.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mrlemonoff.github.io/ElectroGuide/projects/automatic-sorting-machine.html">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
-<link rel="stylesheet" href="../css/style.css?mxz629ai">
-<script src="../js/lang.js?mxz629ai"></script>
+<link rel="stylesheet" href="../css/style.css?mxz6xbmj">
+<script src="../js/lang.js?mxz6xbmj"></script>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Automatic Sorting Machine","description":"Candies wait in a tube. One servo brings them, one by one, to a colour sensor. The Arduino decides the colour. A second servo turns a slide to the right cup.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Half breadboard (400 holes)"},{"@type":"HowToSupply","name":"Colour sensor TCS3200"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Clear plastic tube, 1.5 cm wide inside, 10 cm long"},{"@type":"HowToSupply","name":"Strong cardboard, 40 x 40 cm"},{"@type":"HowToSupply","name":"Small cups"},{"@type":"HowToSupply","name":"Small round candies or beads, all the same size"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Put the boards on the table","text":"Put the boards on the table"},{"@type":"HowToStep","name":"Build the cardboard frame","text":"All sizes are in the 3D view: the table is 10 cm high and 16 cm wide."},{"@type":"HowToStep","name":"Connect the two servos","text":"Connect the two servos"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Turn the servo to its start position","text":"Both servos must be in the middle before we put on the moving parts."},{"@type":"HowToStep","name":"Put on the moving parts","text":"Put on the moving parts"},{"@type":"HowToStep","name":"Put on the tube","text":"Put on the tube"},{"@type":"HowToStep","name":"Put on the colour sensor","text":"The sensor hangs over the middle place and looks down. Between the sensor and the candy: about 1 cm."},{"@type":"HowToStep","name":"Learn your colours","text":"Every candy and every room is different. So the machine must learn your colours."},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Put the cups and start","text":"Put the cups and start"}]}</script>
 </head>
 <body class="build">
 <div class="static"><h1>Automatic Sorting Machine</h1><p>Candies wait in a tube. One servo brings them, one by one, to a colour sensor. The Arduino decides the colour. A second servo turns a slide to the right cup.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Half breadboard (400 holes): Small holes that connect parts without solder.</li><li>1 x Colour sensor TCS3200: Four white lights and a small eye that sees red, green and blue.</li><li>2 x Servo motor SG90: One moves the candy, one moves the slide.</li><li>1 x Clear plastic tube, 1.5 cm wide inside, 10 cm long: The candy falls through it easily, but only one behind the other. A roll from strong paper also works.</li><li>1 x Strong cardboard, 40 x 40 cm: For the wall, the table and the slide.</li><li>4 x Small cups: Red, green, yellow, and one for everything else.</li><li>1 x Small round candies or beads, all the same size: About 1 cm. Strong colours: red, green, yellow.</li><li>15 x Jumper wires: 7 wires pin to hole and 8 wires pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Put the boards on the table</h3><p></p></li><li><h3>Build the cardboard frame</h3><p>All sizes are in the 3D view: the table is 10 cm high and 16 cm wide.</p></li><li><h3>Connect the two servos</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Turn the servo to its start position</h3><p>Both servos must be in the middle before we put on the moving parts.</p></li><li><h3>Put on the moving parts</h3><p></p></li><li><h3>Put on the tube</h3><p></p></li><li><h3>Put on the colour sensor</h3><p>The sensor hangs over the middle place and looks down. Between the sensor and the candy: about 1 cm.</p></li><li><h3>Learn your colours</h3><p>Every candy and every room is different. So the machine must learn your colours.</p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Put the cups and start</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
-<script src="../lib/three.min.js?mxz629ai"></script>
-<script src="../lib/OrbitControls.js?mxz629ai"></script>
-<script src="../js/logo.js?mxz629ai"></script>
-<script src="../js/store.js?mxz629ai"></script>
-<script src="../js/models.js?mxz629ai"></script>
-<script src="../js/screen.js?mxz629ai"></script>
-<script src="../js/engine.js?mxz629ai"></script>
-<script src="../js/common.js?mxz629ai"></script>
-<script src="../data/automatic-sorting-machine.js?mxz629ai"></script>
-<script src="../data/automatic-sorting-machine.code.js?mxz629ai"></script>
-<script src="../data/automatic-sorting-machine.pinplay.js?mxz629ai"></script>
-<script src="../js/project.js?mxz629ai"></script>
+<script src="../lib/three.min.js?mxz6xbmj"></script>
+<script src="../lib/OrbitControls.js?mxz6xbmj"></script>
+<script src="../js/logo.js?mxz6xbmj"></script>
+<script src="../js/store.js?mxz6xbmj"></script>
+<script src="../js/models.js?mxz6xbmj"></script>
+<script src="../js/screen.js?mxz6xbmj"></script>
+<script src="../js/engine.js?mxz6xbmj"></script>
+<script src="../js/common.js?mxz6xbmj"></script>
+<script src="../data/automatic-sorting-machine.js?mxz6xbmj"></script>
+<script src="../data/automatic-sorting-machine.code.js?mxz6xbmj"></script>
+<script src="../data/automatic-sorting-machine.pinplay.js?mxz6xbmj"></script>
+<script src="../js/project.js?mxz6xbmj"></script>
 </body>
 </html>
