@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "pump1",
+      "type": "pump",
+      "x": 0,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "soil1",
+      "type": "soil",
+      "x": 178,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "relay1",
+      "type": "relay",
+      "x": 292,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 458,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "cells": 4
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

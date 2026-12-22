@@ -1,0 +1,88 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc051",
+      "type": "hc05",
+      "x": 0,
+      "y": 330,
+      "rot": 0,
+      "props": {
+        "name": "HC-05",
+        "role": "slave",
+        "pin": "1234",
+        "baud": "9600"
+      }
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 138,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 278,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 418,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "resistor1",
+      "type": "resistor",
+      "x": 556,
+      "y": 330,
+      "rot": 0,
+      "props": {
+        "value": "2kΩ"
+      }
+    },
+    {
+      "id": "resistor2",
+      "type": "resistor",
+      "x": 690,
+      "y": 330,
+      "rot": 0,
+      "props": {
+        "value": "1kΩ"
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

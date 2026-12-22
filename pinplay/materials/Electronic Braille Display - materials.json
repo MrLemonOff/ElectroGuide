@@ -1,0 +1,111 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 0,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo2",
+      "type": "servo",
+      "x": 162,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo3",
+      "type": "servo",
+      "x": 324,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo4",
+      "type": "servo",
+      "x": 486,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo5",
+      "type": "servo",
+      "x": 648,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo6",
+      "type": "servo",
+      "x": 0,
+      "y": 486,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "button1",
+      "type": "button",
+      "x": 162,
+      "y": 486,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "button2",
+      "type": "button",
+      "x": 270,
+      "y": 486,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 378,
+      "y": 486,
+      "rot": 0,
+      "props": {
+        "cells": 4
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": [
+    {
+      "name": "Adafruit_PWMServoDriver",
+      "desc": "Stand-in for the PCA9685 board: the servos are on the Arduino pins",
+      "code": "#include <Servo.h>\n\nconst int SERVO_COUNT = 6;\nconst int SERVO_PINS[SERVO_COUNT] = {4, 5, 6, 7, 8, 9};\nServo boardServos[SERVO_COUNT];\n\nclass Adafruit_PWMServoDriver {\n public:\n  void begin() {\n    for (int i = 0; i < SERVO_COUNT; i++) {\n      boardServos[i].attach(SERVO_PINS[i]);\n      boardServos[i].write(90);\n    }\n  }\n  void setOscillatorFrequency(long speed) {\n  }\n  void setPWMFreq(int speed) {\n  }\n  void writeMicroseconds(int channel, int pulse) {\n    int angle = round((pulse - 500) * 180.0 / 1900.0);\n    boardServos[channel].write(constrain(angle, 0, 180));\n  }\n};\n"
+    }
+  ]
+}

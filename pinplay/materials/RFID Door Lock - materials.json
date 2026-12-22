@@ -1,0 +1,109 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 0,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "buzzer1",
+      "type": "buzzer",
+      "x": 162,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "x": 276,
+      "y": 338,
+      "rot": 180,
+      "props": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "led",
+      "x": 366,
+      "y": 338,
+      "rot": 180,
+      "props": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "button1",
+      "type": "button",
+      "x": 456,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "button2",
+      "type": "button",
+      "x": 564,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "resistor1",
+      "type": "resistor",
+      "x": 672,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "value": "220Ω"
+      }
+    },
+    {
+      "id": "resistor2",
+      "type": "resistor",
+      "x": 806,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "value": "220Ω"
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": [
+    {
+      "name": "MFRC522",
+      "desc": "Stand-in for the RC522 card reader: two buttons are the cards",
+      "code": "struct CardId {\n  byte size;\n  byte uidByte[10];\n};\n\nclass MFRC522 {\n public:\n  CardId uid;\n  int goodButton;\n  int wrongButton;\n\n  MFRC522(int ss, int rst) {\n    goodButton = ss;\n    wrongButton = rst;\n  }\n  void PCD_Init() {\n    pinMode(goodButton, INPUT_PULLUP);\n    pinMode(wrongButton, INPUT_PULLUP);\n  }\n  void fill(byte a, byte b, byte c, byte d) {\n    uid.size = 4;\n    uid.uidByte[0] = a;\n    uid.uidByte[1] = b;\n    uid.uidByte[2] = c;\n    uid.uidByte[3] = d;\n  }\n  bool PICC_IsNewCardPresent() {\n    if (digitalRead(goodButton) == LOW) {\n      fill(0x3A, 0x7F, 0x12, 0xC4);\n      return true;\n    }\n    if (digitalRead(wrongButton) == LOW) {\n      fill(0x11, 0x22, 0x33, 0x44);\n      return true;\n    }\n    return false;\n  }\n  bool PICC_ReadCardSerial() {\n    return true;\n  }\n  void PICC_HaltA() {\n  }\n  void PCD_StopCrypto1() {\n  }\n};\n"
+    }
+  ]
+}

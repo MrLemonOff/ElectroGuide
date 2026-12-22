@@ -1,0 +1,99 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "x": 0,
+      "y": 338,
+      "rot": 180,
+      "props": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "led",
+      "x": 90,
+      "y": 338,
+      "rot": 180,
+      "props": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "led3",
+      "type": "led",
+      "x": 180,
+      "y": 338,
+      "rot": 180,
+      "props": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "button1",
+      "type": "button",
+      "x": 270,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "resistor1",
+      "type": "resistor",
+      "x": 378,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "value": "220Ω"
+      }
+    },
+    {
+      "id": "resistor2",
+      "type": "resistor",
+      "x": 512,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "value": "220Ω"
+      }
+    },
+    {
+      "id": "resistor3",
+      "type": "resistor",
+      "x": 646,
+      "y": 338,
+      "rot": 0,
+      "props": {
+        "value": "220Ω"
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

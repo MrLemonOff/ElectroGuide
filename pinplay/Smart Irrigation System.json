@@ -1,0 +1,126 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "relay1",
+      "type": "relay",
+      "x": 400,
+      "y": -128,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "soil1",
+      "type": "soil",
+      "x": 538,
+      "y": -152,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 870,
+      "y": 0,
+      "rot": 180,
+      "props": {
+        "cells": 4
+      }
+    },
+    {
+      "id": "pump1",
+      "type": "pump",
+      "x": 870,
+      "y": 96,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    [
+      "uno1:5V",
+      "breadboard1:tp.1",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.1",
+      "breadboard1:tn.1",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tn.24",
+      "soil1:GND",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tp.25",
+      "soil1:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A0",
+      "soil1:AO",
+      "#f5d33c"
+    ],
+    [
+      "breadboard1:tp.2",
+      "relay1:VCC",
+      "#e0524b"
+    ],
+    [
+      "breadboard1:tn.2",
+      "relay1:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:7",
+      "relay1:IN",
+      "#2fbc57"
+    ],
+    [
+      "battery1:VCC",
+      "relay1:COM",
+      "#e0524b"
+    ],
+    [
+      "pump1:VCC",
+      "relay1:NO",
+      "#e0524b"
+    ],
+    [
+      "pump1:GND",
+      "breadboard1:a28",
+      "#1d2126"
+    ],
+    [
+      "battery1:GND",
+      "breadboard1:b28",
+      "#1d2126"
+    ]
+  ],
+  "sketches": {
+    "uno1": "const int SOIL = A0;\nconst int RELAY = 7;\n\nconst int DRY = 0;\nconst int WET = 1023;\n\nconst int THIRSTY = 35;\nconst unsigned long WATER_TIME = 3000;\nconst unsigned long REST_TIME = 20000;\n\nconst int RELAY_ON = HIGH;\nconst int RELAY_OFF = LOW;\n\nvoid setup() {\n  digitalWrite(RELAY, RELAY_OFF);\n  pinMode(RELAY, OUTPUT);\n  digitalWrite(RELAY, RELAY_OFF);\n  Serial.begin(9600);\n}\n\nint readPercent() {\n  long sum = 0;\n  for (int i = 0; i < 10; i++) {\n    sum = sum + analogRead(SOIL);\n    delay(20);\n  }\n  int value = sum / 10;\n  int percent = map(value, DRY, WET, 0, 100);\n  return constrain(percent, 0, 100);\n}\n\nvoid loop() {\n  int percent = readPercent();\n  Serial.print(\"Soil: \");\n  Serial.print(percent);\n  Serial.println(\" %\");\n\n  if (percent < THIRSTY) {\n    Serial.println(\"Thirsty! Pump on.\");\n    digitalWrite(RELAY, RELAY_ON);\n    delay(WATER_TIME);\n    digitalWrite(RELAY, RELAY_OFF);\n    Serial.println(\"Pump off. Waiting for the water to go down.\");\n    delay(REST_TIME);\n  }\n\n  delay(2000);\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

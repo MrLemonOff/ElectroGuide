@@ -1,0 +1,260 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "nano1",
+      "type": "nano",
+      "x": 4,
+      "y": 30,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "ultrasonic1",
+      "type": "ultrasonic",
+      "x": 60,
+      "y": 214,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "buzzer1",
+      "type": "buzzer",
+      "x": 210,
+      "y": 250,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": -110,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo2",
+      "type": "servo",
+      "x": 16,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo3",
+      "type": "servo",
+      "x": 142,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo4",
+      "type": "servo",
+      "x": 268,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo5",
+      "type": "servo",
+      "x": -110,
+      "y": 338,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "servo6",
+      "type": "servo",
+      "x": 16,
+      "y": 338,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "servo7",
+      "type": "servo",
+      "x": 142,
+      "y": 338,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 394,
+      "y": 20,
+      "rot": 180,
+      "props": {
+        "cells": 4
+      }
+    }
+  ],
+  "wires": [
+    [
+      "bb_mini1:b12",
+      "ultrasonic1:VCC",
+      "#e0524b"
+    ],
+    [
+      "bb_mini1:i12",
+      "ultrasonic1:GND",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:h6",
+      "ultrasonic1:TRIG",
+      "#4d9bff"
+    ],
+    [
+      "bb_mini1:h5",
+      "ultrasonic1:ECHO",
+      "#2fbc57"
+    ],
+    [
+      "bb_mini1:h7",
+      "buzzer1:1",
+      "#c678dd"
+    ],
+    [
+      "bb_mini1:h12",
+      "buzzer1:2",
+      "#1d2126"
+    ],
+    [
+      "nano1:2",
+      "servo1:SIG",
+      "#f0a13c"
+    ],
+    [
+      "battery1:VCC",
+      "servo1:V+",
+      "#e0524b"
+    ],
+    [
+      "battery1:GND",
+      "servo1:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:3",
+      "servo2:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo1:V+",
+      "servo2:V+",
+      "#e0524b"
+    ],
+    [
+      "servo1:GND",
+      "servo2:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:4",
+      "servo3:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo2:V+",
+      "servo3:V+",
+      "#e0524b"
+    ],
+    [
+      "servo2:GND",
+      "servo3:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:5",
+      "servo4:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo3:V+",
+      "servo4:V+",
+      "#e0524b"
+    ],
+    [
+      "servo3:GND",
+      "servo4:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:9",
+      "servo5:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo4:V+",
+      "servo5:V+",
+      "#e0524b"
+    ],
+    [
+      "servo4:GND",
+      "servo5:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:10",
+      "servo6:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo5:V+",
+      "servo6:V+",
+      "#e0524b"
+    ],
+    [
+      "servo5:GND",
+      "servo6:GND",
+      "#1d2126"
+    ],
+    [
+      "nano1:11",
+      "servo7:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo6:V+",
+      "servo7:V+",
+      "#e0524b"
+    ],
+    [
+      "servo6:GND",
+      "servo7:GND",
+      "#1d2126"
+    ],
+    [
+      "battery1:GND",
+      "nano1:GND.2",
+      "#1d2126"
+    ]
+  ],
+  "sketches": {
+    "nano1": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst int LEFT_HIP = 0;\nconst int RIGHT_HIP = 1;\nconst int LEFT_FOOT = 2;\nconst int RIGHT_FOOT = 3;\nconst int LEFT_ARM = 4;\nconst int RIGHT_ARM = 5;\nconst int NECK = 6;\nconst int COUNT = 7;\n\nconst int TRIM[COUNT] = {0, 0, 0, 0, 0, 0, 0};\n\nconst int BUZZER = 6;\nconst int TRIG = 7;\nconst int ECHO = 8;\n\nconst float HIP = 20;\nconst float LEAN = 20;\nconst float ARM_DOWN = 70;\nconst float STEP_SPEED = 5 / 100.0;\nconst int HELLO_CM = 20;\n\nAdafruit_PWMServoDriver board = Adafruit_PWMServoDriver();\n\nvoid setup() {\n  pinMode(BUZZER, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  board.begin();\n  board.setOscillatorFrequency(27000000);\n  board.setPWMFreq(50);\n  delay(10);\n  stand();\n  beep(1);\n  delay(3000);\n}\n\nvoid move(int joint, float angle) {\n  float real = 90 + angle + TRIM[joint];\n  int pulse = 500 + real / 180.0 * 1900;\n  board.writeMicroseconds(joint, pulse);\n}\n\nvoid stand() {\n  for (int i = 0; i < COUNT; i++) {\n    move(i, 0);\n  }\n  move(LEFT_ARM, ARM_DOWN);\n  move(RIGHT_ARM, -ARM_DOWN);\n}\n\nvoid beep(int times) {\n  for (int i = 0; i < times; i++) {\n    digitalWrite(BUZZER, HIGH);\n    delay(80);\n    digitalWrite(BUZZER, LOW);\n    delay(80);\n  }\n}\n\nint distance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(3);\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 12000);\n  if (time == 0) return 400;\n  return time / 58;\n}\n\nvoid walk(int steps, int direction) {\n  for (float phase = 0; phase < steps * PI; phase = phase + STEP_SPEED) {\n    float hip = HIP * cos(phase) * direction;\n    float lean = -LEAN * sin(phase);\n\n    move(LEFT_HIP, hip);\n    move(RIGHT_HIP, hip);\n    move(LEFT_FOOT, lean);\n    move(RIGHT_FOOT, lean);\n    move(LEFT_ARM, ARM_DOWN + 15 * cos(phase));\n    move(RIGHT_ARM, -ARM_DOWN + 15 * cos(phase));\n    delay(18);\n  }\n}\n\nvoid hello() {\n  stand();\n  delay(300);\n  beep(2);\n\n  for (int i = 0; i < 4; i++) {\n    move(RIGHT_ARM, 75);\n    move(NECK, 12);\n    delay(300);\n    move(RIGHT_ARM, 45);\n    move(NECK, -12);\n    delay(300);\n  }\n\n  stand();\n  delay(500);\n}\n\nvoid loop() {\n  if (distance() < HELLO_CM) {\n    hello();\n    walk(4, -1);\n  } else {\n    walk(2, 1);\n  }\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "nano1": "code"
+  },
+  "libraries": [
+    {
+      "name": "Adafruit_PWMServoDriver",
+      "desc": "Stand-in for the PCA9685 board: the servos are on the Arduino pins",
+      "code": "#include <Servo.h>\n\nconst int SERVO_COUNT = 7;\nconst int SERVO_PINS[SERVO_COUNT] = {2, 3, 4, 5, 9, 10, 11};\nServo boardServos[SERVO_COUNT];\n\nclass Adafruit_PWMServoDriver {\n public:\n  void begin() {\n    for (int i = 0; i < SERVO_COUNT; i++) {\n      boardServos[i].attach(SERVO_PINS[i]);\n      boardServos[i].write(90);\n    }\n  }\n  void setOscillatorFrequency(long speed) {\n  }\n  void setPWMFreq(int speed) {\n  }\n  void writeMicroseconds(int channel, int pulse) {\n    int angle = round((pulse - 500) * 180.0 / 1900.0);\n    boardServos[channel].write(constrain(angle, 0, 180));\n  }\n};\n\nfloat sin(float x) {\n  while (x > 3.14159265) x = x - 6.2831853;\n  while (x < -3.14159265) x = x + 6.2831853;\n  float s = x * x;\n  return x * (1 - s / 6 * (1 - s / 20 * (1 - s / 42 * (1 - s / 72 * (1 - s / 110)))));\n}\n\nfloat cos(float x) {\n  return sin(x + 1.5707963);\n}\n"
+    }
+  ]
+}

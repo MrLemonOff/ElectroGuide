@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 300,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "nano1",
+      "type": "nano",
+      "x": 470,
+      "y": 300,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "joystick1",
+      "type": "joystick",
+      "x": 0,
+      "y": 638,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 140,
+      "y": 638,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 280,
+      "y": 638,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 420,
+      "y": 638,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "nano1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n",
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "nano1": "code"
+  },
+  "libraries": [
+    {
+      "name": "RF24",
+      "desc": "Stand-in for the nRF24L01 radio: one wire between the two boards",
+      "code": "#include <SoftwareSerial.h>\n\nSoftwareSerial radioWire(9, 10);\nconst int RF24_PA_LOW = 0;\n\nclass RF24 {\n public:\n  RF24(int ce, int csn) {\n  }\n  bool begin() {\n    radioWire.begin(9600);\n    return true;\n  }\n  void setChannel(int number) {\n  }\n  void setPALevel(int level) {\n  }\n  void openWritingPipe(const byte* address) {\n  }\n  void openReadingPipe(int number, const byte* address) {\n  }\n  void stopListening() {\n  }\n  void startListening() {\n  }\n  bool available() {\n    return radioWire.available() > 0;\n  }\n  bool write(Message* m, int size) {\n    radioWire.print(m->left);\n    radioWire.print(\",\");\n    radioWire.println(m->right);\n    return true;\n  }\n  void read(Message* m, int size) {\n    m->left = radioWire.parseInt();\n    m->right = radioWire.parseInt();\n    radioWire.readStringUntil(10);\n  }\n};\n"
+    }
+  ]
+}

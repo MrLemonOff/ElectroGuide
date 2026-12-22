@@ -1,0 +1,88 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "ultrasonic1",
+      "type": "ultrasonic",
+      "x": 0,
+      "y": 330,
+      "rot": 0,
+      "props": {},
+      "state": {
+        "value": 8
+      }
+    },
+    {
+      "id": "ultrasonic2",
+      "type": "ultrasonic",
+      "x": 158,
+      "y": 330,
+      "rot": 0,
+      "props": {},
+      "state": {
+        "value": 60
+      }
+    },
+    {
+      "id": "ultrasonic3",
+      "type": "ultrasonic",
+      "x": 316,
+      "y": 330,
+      "rot": 0,
+      "props": {},
+      "state": {
+        "value": 8
+      }
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 474,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 614,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 754,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

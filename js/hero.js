@@ -1,0 +1,5 @@
+{
+const $ = s => document.querySelector(s), P = window.PROJ, far = document.documentElement.dir == "rtl" ? 33 : 27, w = P.steps.flatMap(s => s.do).filter(a => a[0] == "w").slice(1, 4);
+P.steps = [{t:"", do:[["put", Object.keys(P.put).filter(n => n != "btn"), ""], ["w", "uno.GND", "bb.B-1", "black"]]}, {t:"", v:[-16, 44], do:[...w.map(a => [...a.slice(0, 4), "", {v:[-16, 44, far]}]), ["act", "run", T("Green, yellow, red. It works!"), 9, {on:"bb", v:[-20, 40, 19]}]]}];
+try { let E, t = 0; const on = e => { const c = e.cap.replace(/\*\*/g, ""); if ($("#cap").textContent != c) $("#cap").textContent = c; if (e.ended && !t) t = setTimeout(() => { t = 0; E.go(0); }, 1200); }; E = ENGINE(P, {stage:$("#stage"), canvas:$("#view"), labels:$("#labels"), screen:$("#screen"), on, zoom:false, live:true}); if (E.no3d) throw Error("no 3D"); window.EG = E; E.open(1); new IntersectionObserver(q => { E.auto = q[0].isIntersecting; }).observe($("#stage")); } catch (e) { console.warn(e); $("#cap").textContent = ""; $("#stage").innerHTML = '<img src="img/traffic-light-system.webp" alt="" style="width:100%;height:100%;object-fit:contain">'; }
+}

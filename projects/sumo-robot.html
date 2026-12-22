@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-lv="4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumo Robot: 3D step by step guide | ElectroGuide</title>
+<meta name="description" content="It looks for the other robot and pushes it out of the ring. Free step by step 3D guide with parts list, wiring and code. Hard level.">
+<meta property="og:title" content="Sumo Robot: 3D step by step guide | ElectroGuide">
+<meta property="og:description" content="It looks for the other robot and pushes it out of the ring. Free step by step 3D guide with parts list, wiring and code. Hard level.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../img/sumo-robot.webp">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<link rel="stylesheet" href="../css/style.css?mxz629ai">
+<script src="../js/lang.js?mxz629ai"></script>
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Sumo Robot","description":"Robot sumo is a real sport. Two small robots are on a black ring with a white line. The robot finds the other one with a distance sensor and pushes. Two eyes under the front see the white line, so it does not fall out.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Mini breadboard (170 holes)"},{"@type":"HowToSupply","name":"Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel"},{"@type":"HowToSupply","name":"Motor driver L298N"},{"@type":"HowToSupply","name":"Battery box for 6 AA, with switch"},{"@type":"HowToSupply","name":"AA batteries"},{"@type":"HowToSupply","name":"Distance sensor HC-SR04"},{"@type":"HowToSupply","name":"Line sensor module TCRT5000 (or IR module)"},{"@type":"HowToSupply","name":"Push button, 4 legs"},{"@type":"HowToSupply","name":"Flat plastic or cardboard, 11 x 4 cm"},{"@type":"HowToSupply","name":"Black round board, 77 cm, with a white line"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Build the body","text":"Left and right always mean: you look at the robot from behind."},{"@type":"HowToStep","name":"Put the boards on the body","text":"Put the boards on the body"},{"@type":"HowToStep","name":"Connect the motors","text":"Two wires from every motor. Loosen the screw, push the wire in, close the screw."},{"@type":"HowToStep","name":"Connect the power","text":"The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts."},{"@type":"HowToStep","name":"Connect the driver with the Arduino","text":"Six wires tell the driver: how fast, and in which direction."},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Test the motors","text":"We test now, before we add more parts. Put the robot on a book: the wheels must be in the air."},{"@type":"HowToStep","name":"Put on the big eyes","text":"Put on the big eyes"},{"@type":"HowToStep","name":"The left line eye","text":"Now we look at the robot from the front."},{"@type":"HowToStep","name":"The right line eye","text":"The right line eye"},{"@type":"HowToStep","name":"The start button","text":"The start button"},{"@type":"HowToStep","name":"The push plate","text":"The push plate"},{"@type":"HowToStep","name":"Test everything","text":"Test everything"},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Fight!","text":"Fight!"}]}</script>
+</head>
+<body class="build">
+<div class="static"><h1>Sumo Robot</h1><p>Robot sumo is a real sport. Two small robots are on a black ring with a white line. The robot finds the other one with a distance sensor and pushes. Two eyes under the front see the white line, so it does not fall out.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Mini breadboard (170 holes): It gives 5V and minus to more than one part.</li><li>1 x Robot car kit: plate, 2 motors, 2 wheels, 1 small wheel: Its name in shops is 2WD robot car chassis. Buy motors with wires already on them, so you do not solder.</li><li>1 x Motor driver L298N: The Arduino is too weak for motors. This board gives them the power.</li><li>1 x Battery box for 6 AA, with switch: 9 volt for the motors and the board.</li><li>6 x AA batteries: All the same type, all full. Never mix old and new.</li><li>1 x Distance sensor HC-SR04: It finds the other robot.</li><li>2 x Line sensor module TCRT5000 (or IR module): They see the white line of the ring.</li><li>1 x Push button, 4 legs: The start button.</li><li>1 x Flat plastic or cardboard, 11 x 4 cm: The front of the robot. Flat, with round corners.</li><li>1 x Black round board, 77 cm, with a white line: The ring. Big black cardboard with white tape also works.</li><li>22 x Jumper wires: 6 wires pin to pin and 16 wires pin to hole.</li></ul><h2>Build</h2><ol><li><h3>Build the body</h3><p>Left and right always mean: you look at the robot from behind.</p></li><li><h3>Put the boards on the body</h3><p></p></li><li><h3>Connect the motors</h3><p>Two wires from every motor. Loosen the screw, push the wire in, close the screw.</p></li><li><h3>Connect the power</h3><p>The batteries feed the driver and the Arduino. The Arduino makes 5V for the small parts.</p></li><li><h3>Connect the driver with the Arduino</h3><p>Six wires tell the driver: how fast, and in which direction.</p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Test the motors</h3><p>We test now, before we add more parts. Put the robot on a book: the wheels must be in the air.</p></li><li><h3>Put on the big eyes</h3><p></p></li><li><h3>The left line eye</h3><p>Now we look at the robot from the front.</p></li><li><h3>The right line eye</h3><p></p></li><li><h3>The start button</h3><p></p></li><li><h3>The push plate</h3><p></p></li><li><h3>Test everything</h3><p></p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Fight!</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
+<script src="../lib/three.min.js?mxz629ai"></script>
+<script src="../lib/OrbitControls.js?mxz629ai"></script>
+<script src="../js/logo.js?mxz629ai"></script>
+<script src="../js/store.js?mxz629ai"></script>
+<script src="../js/models.js?mxz629ai"></script>
+<script src="../js/screen.js?mxz629ai"></script>
+<script src="../js/engine.js?mxz629ai"></script>
+<script src="../js/common.js?mxz629ai"></script>
+<script src="../data/sumo-robot.js?mxz629ai"></script>
+<script src="../data/sumo-robot.code.js?mxz629ai"></script>
+<script src="../data/sumo-robot.pinplay.js?mxz629ai"></script>
+<script src="../js/project.js?mxz629ai"></script>
+</body>
+</html>

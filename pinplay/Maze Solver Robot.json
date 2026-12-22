@@ -1,0 +1,229 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "ultrasonic1",
+      "type": "ultrasonic",
+      "x": 400,
+      "y": 214,
+      "rot": 180,
+      "props": {},
+      "state": {
+        "value": 8
+      }
+    },
+    {
+      "id": "ultrasonic2",
+      "type": "ultrasonic",
+      "x": 530,
+      "y": 214,
+      "rot": 180,
+      "props": {},
+      "state": {
+        "value": 60
+      }
+    },
+    {
+      "id": "ultrasonic3",
+      "type": "ultrasonic",
+      "x": 660,
+      "y": 214,
+      "rot": 180,
+      "props": {},
+      "state": {
+        "value": 8
+      }
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 724,
+      "y": 40,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 914,
+      "y": -40,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 914,
+      "y": 90,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    [
+      "uno1:5",
+      "hc081:1B",
+      "#e8e8e8"
+    ],
+    [
+      "hc081:1B",
+      "hc081:2B",
+      "#e8e8e8"
+    ],
+    [
+      "uno1:2",
+      "hc081:1A",
+      "#2fbc57"
+    ],
+    [
+      "uno1:4",
+      "hc081:2A",
+      "#4d9bff"
+    ],
+    [
+      "uno1:7",
+      "hc081:3A",
+      "#f5d33c"
+    ],
+    [
+      "uno1:8",
+      "hc081:4A",
+      "#f0a13c"
+    ],
+    [
+      "uno1:6",
+      "hc081:3B",
+      "#c678dd"
+    ],
+    [
+      "hc081:3B",
+      "hc081:4B",
+      "#c678dd"
+    ],
+    [
+      "hc081:1Y",
+      "dcmotor1:1",
+      "#e0524b"
+    ],
+    [
+      "hc081:2Y",
+      "dcmotor1:2",
+      "#1d2126"
+    ],
+    [
+      "hc081:3Y",
+      "dcmotor2:1",
+      "#e0524b"
+    ],
+    [
+      "hc081:4Y",
+      "dcmotor2:2",
+      "#1d2126"
+    ],
+    [
+      "uno1:5V",
+      "bb_mini1:a2",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.3",
+      "bb_mini1:a4",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:b2",
+      "ultrasonic2:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A0",
+      "ultrasonic2:TRIG",
+      "#4d9bff"
+    ],
+    [
+      "uno1:A1",
+      "ultrasonic2:ECHO",
+      "#2fbc57"
+    ],
+    [
+      "bb_mini1:b4",
+      "ultrasonic2:GND",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:c2",
+      "ultrasonic1:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A2",
+      "ultrasonic1:TRIG",
+      "#4d9bff"
+    ],
+    [
+      "uno1:A3",
+      "ultrasonic1:ECHO",
+      "#2fbc57"
+    ],
+    [
+      "bb_mini1:c4",
+      "ultrasonic1:GND",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:d2",
+      "ultrasonic3:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A4",
+      "ultrasonic3:TRIG",
+      "#4d9bff"
+    ],
+    [
+      "uno1:A5",
+      "ultrasonic3:ECHO",
+      "#2fbc57"
+    ],
+    [
+      "bb_mini1:d4",
+      "ultrasonic3:GND",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:e2",
+      "hc081:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.1",
+      "hc081:GND",
+      "#1d2126"
+    ]
+  ],
+  "sketches": {
+    "uno1": "const int ENA = 5;\nconst int IN1 = 2;\nconst int IN2 = 4;\nconst int IN3 = 7;\nconst int IN4 = 8;\nconst int ENB = 6;\nconst int FRONT_TRIG = A0;\nconst int FRONT_ECHO = A1;\nconst int LEFT_TRIG = A2;\nconst int LEFT_ECHO = A3;\nconst int RIGHT_TRIG = A4;\nconst int RIGHT_ECHO = A5;\n\nconst int SPEED = 120;\nconst int TURN_SPEED = 140;\nconst int TURN_TIME = 430;\nconst int CELL_TIME = 1100;\nconst int OPEN_CM = 25;\nconst int FRONT_CM = 8;\nconst int NEAR_CM = 22;\nconst int WALL_CM = 12;\n\nvoid setup() {\n  pinMode(ENA, OUTPUT);\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  pinMode(ENB, OUTPUT);\n  pinMode(FRONT_TRIG, OUTPUT);\n  pinMode(FRONT_ECHO, INPUT);\n  pinMode(LEFT_TRIG, OUTPUT);\n  pinMode(LEFT_ECHO, INPUT);\n  pinMode(RIGHT_TRIG, OUTPUT);\n  pinMode(RIGHT_ECHO, INPUT);\n  delay(3000);\n}\n\nvoid drive(int left, int right) {\n  digitalWrite(IN1, left > 0);\n  digitalWrite(IN2, left < 0);\n  digitalWrite(IN3, right > 0);\n  digitalWrite(IN4, right < 0);\n  analogWrite(ENA, abs(left));\n  analogWrite(ENB, abs(right));\n}\n\nint distance(int trig, int echo) {\n  digitalWrite(trig, LOW);\n  delayMicroseconds(3);\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long time = pulseIn(echo, HIGH, 12000);\n  if (time == 0) return 400;\n  return time / 58;\n}\n\nvoid stopRobot() {\n  drive(0, 0);\n  delay(250);\n}\n\nvoid turnLeft() {\n  drive(-TURN_SPEED, TURN_SPEED);\n  delay(TURN_TIME);\n  stopRobot();\n}\n\nvoid turnRight() {\n  drive(TURN_SPEED, -TURN_SPEED);\n  delay(TURN_TIME);\n  stopRobot();\n}\n\nint offMiddle() {\n  int left = distance(LEFT_TRIG, LEFT_ECHO);\n  int right = distance(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left < OPEN_CM && right < OPEN_CM) return left - right;\n  if (left < OPEN_CM) return (left - WALL_CM) * 2;\n  if (right < OPEN_CM) return (WALL_CM - right) * 2;\n  return 0;\n}\n\nvoid driveOneCell() {\n  unsigned long start = millis();\n\n  while (true) {\n    int front = distance(FRONT_TRIG, FRONT_ECHO);\n    if (front < FRONT_CM) break;\n\n    bool timeIsOver = millis() - start > CELL_TIME;\n    if (timeIsOver && front > NEAR_CM) break;\n\n    int fix = constrain(offMiddle() * 8, -50, 50);\n    drive(SPEED - fix, SPEED + fix);\n    delay(10);\n  }\n\n  stopRobot();\n}\n\nvoid loop() {\n  int left = distance(LEFT_TRIG, LEFT_ECHO);\n  delay(20);\n  int front = distance(FRONT_TRIG, FRONT_ECHO);\n  delay(20);\n  int right = distance(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left > OPEN_CM) {\n    turnLeft();\n  } else if (front <= OPEN_CM) {\n    turnRight();\n    if (right <= OPEN_CM) turnRight();\n  }\n\n  driveOneCell();\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

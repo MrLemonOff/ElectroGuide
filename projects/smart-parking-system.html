@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-lv="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Parking System: 3D step by step guide | ElectroGuide</title>
+<meta name="description" content="A car park for toy cars. The gate opens only when there is a free place. Free step by step 3D guide with parts list, wiring and code. Easy level.">
+<meta property="og:title" content="Smart Parking System: 3D step by step guide | ElectroGuide">
+<meta property="og:description" content="A car park for toy cars. The gate opens only when there is a free place. Free step by step 3D guide with parts list, wiring and code. Easy level.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../img/smart-parking-system.webp">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<link rel="stylesheet" href="../css/style.css?mxz629ai">
+<script src="../js/lang.js?mxz629ai"></script>
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Smart Parking System","description":"Every parking place has a sensor. The screen shows how many places are free. When a car comes, the gate opens, but only if there is a place for it.","supply":[{"@type":"HowToSupply","name":"Arduino Uno + USB cable"},{"@type":"HowToSupply","name":"Half breadboard (400 holes)"},{"@type":"HowToSupply","name":"IR obstacle sensor module"},{"@type":"HowToSupply","name":"Servo motor SG90"},{"@type":"HowToSupply","name":"Screen LCD 16x2 with I2C"},{"@type":"HowToSupply","name":"Straw or light stick (10 cm)"},{"@type":"HowToSupply","name":"Cardboard, about 40 x 30 cm"},{"@type":"HowToSupply","name":"Toy cars"},{"@type":"HowToSupply","name":"Jumper wires"}],"step":[{"@type":"HowToStep","name":"Make the car park","text":"Make the car park"},{"@type":"HowToStep","name":"Put the boards in front","text":"Put the boards in front"},{"@type":"HowToStep","name":"Connect sensor 1","text":"Three wires for every sensor: plus, minus, and one that says car or no car."},{"@type":"HowToStep","name":"Connect sensor 2","text":"The same as before, only the last wire is different."},{"@type":"HowToStep","name":"Connect sensor 3","text":"The same as before, only the last wire is different."},{"@type":"HowToStep","name":"Connect the gate","text":"Connect the gate"},{"@type":"HowToStep","name":"Get the Arduino app","text":"This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port."},{"@type":"HowToStep","name":"Test the sensors","text":"Test the sensors"},{"@type":"HowToStep","name":"Turn the servo to its start position","text":"A servo has an angle. We send a very small program that turns it to the start angle. Only after that you put the white arm on it."},{"@type":"HowToStep","name":"Put on the gate arm","text":"Put on the gate arm"},{"@type":"HowToStep","name":"Connect the screen","text":"Connect the screen"},{"@type":"HowToStep","name":"Send the real code","text":"Send the real code"},{"@type":"HowToStep","name":"Open your car park","text":"Open your car park"}]}</script>
+</head>
+<body class="build">
+<div class="static"><h1>Smart Parking System</h1><p>Every parking place has a sensor. The screen shows how many places are free. When a car comes, the gate opens, but only if there is a place for it.</p><h2>Parts</h2><ul><li>1 x Arduino Uno + USB cable: The brain. It reads the sensors and runs your code.</li><li>1 x Half breadboard (400 holes): Small holes that connect parts without solder.</li><li>4 x IR obstacle sensor module: It sees if something is in front of it. 3 for the places and 1 for the gate.</li><li>1 x Servo motor SG90: It moves the gate.</li><li>1 x Screen LCD 16x2 with I2C: Shows the free places.</li><li>1 x Straw or light stick (10 cm): The arm of the gate.</li><li>1 x Cardboard, about 40 x 30 cm: The floor of the car park.</li><li>3 x Toy cars: About 5 to 7 cm long.</li><li>21 x Jumper wires: 16 wires pin to hole and 5 wires pin to pin.</li></ul><h2>Build</h2><ol><li><h3>Make the car park</h3><p></p></li><li><h3>Put the boards in front</h3><p></p></li><li><h3>Connect sensor 1</h3><p>Three wires for every sensor: plus, minus, and one that says car or no car.</p></li><li><h3>Connect sensor 2</h3><p>The same as before, only the last wire is different.</p></li><li><h3>Connect sensor 3</h3><p>The same as before, only the last wire is different.</p></li><li><h3>Connect the gate</h3><p></p></li><li><h3>Get the Arduino app</h3><p>This app sends the code from your computer to the board. If you already did this in another project, only check the board and the port.</p></li><li><h3>Test the sensors</h3><p></p></li><li><h3>Turn the servo to its start position</h3><p>A servo has an angle. We send a very small program that turns it to the start angle. Only after that you put the white arm on it.</p></li><li><h3>Put on the gate arm</h3><p></p></li><li><h3>Connect the screen</h3><p></p></li><li><h3>Send the real code</h3><p></p></li><li><h3>Open your car park</h3><p></p></li></ol><p><a href="../index.html">All projects</a></p></div>
+<script src="../lib/three.min.js?mxz629ai"></script>
+<script src="../lib/OrbitControls.js?mxz629ai"></script>
+<script src="../js/logo.js?mxz629ai"></script>
+<script src="../js/store.js?mxz629ai"></script>
+<script src="../js/models.js?mxz629ai"></script>
+<script src="../js/screen.js?mxz629ai"></script>
+<script src="../js/engine.js?mxz629ai"></script>
+<script src="../js/common.js?mxz629ai"></script>
+<script src="../data/smart-parking-system.js?mxz629ai"></script>
+<script src="../data/smart-parking-system.code.js?mxz629ai"></script>
+<script src="../data/smart-parking-system.pinplay.js?mxz629ai"></script>
+<script src="../js/project.js?mxz629ai"></script>
+</body>
+</html>

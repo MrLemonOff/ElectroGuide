@@ -1,0 +1,227 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "button1",
+      "type": "button",
+      "x": 545,
+      "y": 55,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "button2",
+      "type": "button",
+      "x": 449,
+      "y": 55,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": -10,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo2",
+      "type": "servo",
+      "x": 116,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo3",
+      "type": "servo",
+      "x": 242,
+      "y": -180,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo4",
+      "type": "servo",
+      "x": -10,
+      "y": 300,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "servo5",
+      "type": "servo",
+      "x": 116,
+      "y": 300,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "servo6",
+      "type": "servo",
+      "x": 242,
+      "y": 300,
+      "rot": 180,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 690,
+      "y": 20,
+      "rot": 180,
+      "props": {
+        "cells": 4
+      }
+    }
+  ],
+  "wires": [
+    [
+      "uno1:2",
+      "bb_mini1:a11",
+      "#2fbc57"
+    ],
+    [
+      "uno1:3",
+      "bb_mini1:a3",
+      "#4d9bff"
+    ],
+    [
+      "uno1:GND.1",
+      "bb_mini1:j15",
+      "#1d2126"
+    ],
+    [
+      "bb_mini1:i15",
+      "bb_mini1:j7",
+      "#1d2126"
+    ],
+    [
+      "uno1:4",
+      "servo1:SIG",
+      "#f0a13c"
+    ],
+    [
+      "battery1:VCC",
+      "servo1:V+",
+      "#e0524b"
+    ],
+    [
+      "battery1:GND",
+      "servo1:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:5",
+      "servo2:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo1:V+",
+      "servo2:V+",
+      "#e0524b"
+    ],
+    [
+      "servo1:GND",
+      "servo2:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:6",
+      "servo3:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo2:V+",
+      "servo3:V+",
+      "#e0524b"
+    ],
+    [
+      "servo2:GND",
+      "servo3:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:7",
+      "servo4:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo3:V+",
+      "servo4:V+",
+      "#e0524b"
+    ],
+    [
+      "servo3:GND",
+      "servo4:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:8",
+      "servo5:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo4:V+",
+      "servo5:V+",
+      "#e0524b"
+    ],
+    [
+      "servo4:GND",
+      "servo5:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:9",
+      "servo6:SIG",
+      "#f0a13c"
+    ],
+    [
+      "servo5:V+",
+      "servo6:V+",
+      "#e0524b"
+    ],
+    [
+      "servo5:GND",
+      "servo6:GND",
+      "#1d2126"
+    ],
+    [
+      "battery1:GND",
+      "uno1:GND.2",
+      "#1d2126"
+    ]
+  ],
+  "sketches": {
+    "uno1": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nconst int NEXT = 2;\nconst int BACK = 3;\nconst int DOTS = 6;\nconst int DOWN = 90;\nconst int LIFT = 36;\n\nconst byte LETTERS[26] = {\n  1, 3, 9, 25, 17, 11, 27, 19, 10, 26, 5, 7, 13,\n  29, 21, 15, 31, 23, 14, 30, 37, 39, 58, 45, 61, 53\n};\n\nAdafruit_PWMServoDriver board = Adafruit_PWMServoDriver();\nString text = \"hello\";\nint place = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(NEXT, INPUT_PULLUP);\n  pinMode(BACK, INPUT_PULLUP);\n  board.begin();\n  board.setOscillatorFrequency(27000000);\n  board.setPWMFreq(50);\n  delay(10);\n  Serial.println(\"Type a word. Then press Enter.\");\n  showLetter();\n}\n\nvoid setServo(int channel, float angle) {\n  int pulse = 500 + angle / 180.0 * 1900;\n  board.writeMicroseconds(channel, pulse);\n}\n\nvoid showLetter() {\n  char letter = text[place];\n  byte dots = 0;\n  if (letter >= 'a' && letter <= 'z') {\n    dots = LETTERS[letter - 'a'];\n  }\n\n  for (int i = 0; i < DOTS; i++) {\n    int angle = DOWN;\n    if ((dots >> i) & 1) {\n      if (i < 3) angle = DOWN + LIFT;\n      else angle = DOWN - LIFT;\n    }\n    setServo(i, angle);\n    delay(40);\n  }\n\n  Serial.print(\"Letter: \");\n  Serial.println(letter);\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    String typed = Serial.readStringUntil('\\n');\n    typed.trim();\n    typed.toLowerCase();\n    if (typed.length() > 0) {\n      text = typed;\n      place = 0;\n      Serial.print(\"Word: \");\n      Serial.println(text);\n      showLetter();\n    }\n  }\n\n  if (digitalRead(NEXT) == LOW) {\n    if (place < (int)text.length() - 1) place++;\n    showLetter();\n    delay(300);\n  }\n\n  if (digitalRead(BACK) == LOW) {\n    if (place > 0) place--;\n    showLetter();\n    delay(300);\n  }\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": [
+    {
+      "name": "Adafruit_PWMServoDriver",
+      "desc": "Stand-in for the PCA9685 board: the servos are on the Arduino pins",
+      "code": "#include <Servo.h>\n\nconst int SERVO_COUNT = 6;\nconst int SERVO_PINS[SERVO_COUNT] = {4, 5, 6, 7, 8, 9};\nServo boardServos[SERVO_COUNT];\n\nclass Adafruit_PWMServoDriver {\n public:\n  void begin() {\n    for (int i = 0; i < SERVO_COUNT; i++) {\n      boardServos[i].attach(SERVO_PINS[i]);\n      boardServos[i].write(90);\n    }\n  }\n  void setOscillatorFrequency(long speed) {\n  }\n  void setPWMFreq(int speed) {\n  }\n  void writeMicroseconds(int channel, int pulse) {\n    int angle = round((pulse - 500) * 180.0 / 1900.0);\n    boardServos[channel].write(constrain(angle, 0, 180));\n  }\n};\n"
+    }
+  ]
+}

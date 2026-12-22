@@ -1,0 +1,71 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 0,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "ultrasonic1",
+      "type": "ultrasonic",
+      "x": 162,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 320,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 460,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 600,
+      "y": 330,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

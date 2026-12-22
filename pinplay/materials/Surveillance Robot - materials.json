@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "esp32cam1",
+      "type": "esp32cam",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {
+        "camsrc": "test"
+      }
+    },
+    {
+      "id": "dcmotor1",
+      "type": "dcmotor",
+      "x": 0,
+      "y": 284,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dcmotor2",
+      "type": "dcmotor",
+      "x": 140,
+      "y": 284,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "hc081",
+      "type": "hc08",
+      "x": 280,
+      "y": 284,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "esp32cam1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "esp32cam1": "code"
+  },
+  "libraries": []
+}

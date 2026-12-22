@@ -1,0 +1,185 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle1",
+      "type": "irobstacle",
+      "x": 400,
+      "y": -122,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle2",
+      "type": "irobstacle",
+      "x": 488,
+      "y": -122,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle3",
+      "type": "irobstacle",
+      "x": 576,
+      "y": -122,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 664,
+      "y": -142,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle4",
+      "type": "irobstacle",
+      "x": 798,
+      "y": -122,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "lcd16021",
+      "type": "lcd1602",
+      "x": 886,
+      "y": -162,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    [
+      "uno1:5V",
+      "breadboard1:tp.1",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.1",
+      "breadboard1:tn.1",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tp.2",
+      "irobstacle1:VCC",
+      "#e0524b"
+    ],
+    [
+      "breadboard1:tn.2",
+      "irobstacle1:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:A0",
+      "irobstacle1:OUT",
+      "#f5d33c"
+    ],
+    [
+      "breadboard1:tp.7",
+      "irobstacle2:VCC",
+      "#e0524b"
+    ],
+    [
+      "breadboard1:tn.8",
+      "irobstacle2:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:A1",
+      "irobstacle2:OUT",
+      "#2fbc57"
+    ],
+    [
+      "breadboard1:tp.13",
+      "irobstacle3:VCC",
+      "#e0524b"
+    ],
+    [
+      "breadboard1:tn.14",
+      "irobstacle3:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:A2",
+      "irobstacle3:OUT",
+      "#4d9bff"
+    ],
+    [
+      "breadboard1:tp.25",
+      "irobstacle4:VCC",
+      "#e0524b"
+    ],
+    [
+      "breadboard1:tn.25",
+      "irobstacle4:GND",
+      "#1d2126"
+    ],
+    [
+      "uno1:2",
+      "irobstacle4:OUT",
+      "#e8e8e8"
+    ],
+    [
+      "servo1:GND",
+      "breadboard1:tn.20",
+      "#1d2126"
+    ],
+    [
+      "servo1:V+",
+      "breadboard1:tp.21",
+      "#e0524b"
+    ],
+    [
+      "servo1:SIG",
+      "uno1:9",
+      "#f0a13c"
+    ],
+    [
+      "breadboard1:tn.5",
+      "lcd16021:GND",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tp.6",
+      "lcd16021:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A4",
+      "lcd16021:SDA",
+      "#2fbc57"
+    ],
+    [
+      "uno1:A5",
+      "lcd16021:SCL",
+      "#4d9bff"
+    ]
+  ],
+  "sketches": {
+    "uno1": "#include <Servo.h>\n#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nconst int PLACE1 = A0;\nconst int PLACE2 = A1;\nconst int PLACE3 = A2;\nconst int GATE_SENSOR = 2;\nconst int SERVO_PIN = 9;\n\nconst int CLOSED = 0;\nconst int OPEN = 85;\n\nServo gate;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  pinMode(PLACE1, INPUT);\n  pinMode(PLACE2, INPUT);\n  pinMode(PLACE3, INPUT);\n  pinMode(GATE_SENSOR, INPUT);\n  gate.attach(SERVO_PIN);\n  gate.write(CLOSED);\n  lcd.init();\n  lcd.backlight();\n}\n\nbool car(int pin) {\n  return digitalRead(pin) == LOW;\n}\n\nint freePlaces() {\n  int n = 0;\n  if (!car(PLACE1)) n++;\n  if (!car(PLACE2)) n++;\n  if (!car(PLACE3)) n++;\n  return n;\n}\n\nvoid show(int n, const char* text) {\n  lcd.setCursor(0, 0);\n  lcd.print(\"Free places: \");\n  lcd.print(n);\n  lcd.print(\"  \");\n  lcd.setCursor(0, 1);\n  lcd.print(text);\n}\n\nvoid loop() {\n  int n = freePlaces();\n\n  if (n == 0) {\n    show(n, \"FULL            \");\n  } else {\n    show(n, \"Welcome!        \");\n  }\n\n  if (n > 0 && car(GATE_SENSOR)) {\n    show(n, \"Gate is open    \");\n    gate.write(OPEN);\n    delay(4000);\n    while (car(GATE_SENSOR)) delay(100);\n    gate.write(CLOSED);\n    delay(1000);\n  }\n\n  delay(200);\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

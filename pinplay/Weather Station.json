@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "dht111",
+      "type": "dht11",
+      "x": 400,
+      "y": -138,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "lcd16021",
+      "type": "lcd1602",
+      "x": 486,
+      "y": -162,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    [
+      "uno1:5V",
+      "breadboard1:tp.1",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.1",
+      "breadboard1:tn.1",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tn.19",
+      "dht111:GND",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tp.21",
+      "dht111:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:2",
+      "dht111:DATA",
+      "#f5d33c"
+    ],
+    [
+      "breadboard1:tn.5",
+      "lcd16021:GND",
+      "#1d2126"
+    ],
+    [
+      "breadboard1:tp.6",
+      "lcd16021:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:A4",
+      "lcd16021:SDA",
+      "#2fbc57"
+    ],
+    [
+      "uno1:A5",
+      "lcd16021:SCL",
+      "#4d9bff"
+    ]
+  ],
+  "sketches": {
+    "uno1": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <DHT.h>\n\nconst int DHT_PIN = 2;\n\nDHT dht(DHT_PIN, DHT11);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  dht.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Weather station\");\n  delay(2000);\n  lcd.clear();\n}\n\nconst char* feeling(float t, float h) {\n  if (t < 17) return \"Cold\";\n  if (t > 26) return \"Hot \";\n  if (h < 30) return \"Dry \";\n  if (h > 65) return \"Wet \";\n  return \"Nice\";\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n\n  if (t != t || h != h) {\n    lcd.setCursor(0, 0);\n    lcd.print(\"Sensor not found\");\n    lcd.setCursor(0, 1);\n    lcd.print(\"Check the wires \");\n    delay(2000);\n    return;\n  }\n\n  lcd.setCursor(0, 0);\n  lcd.print(\"Temp   \");\n  lcd.print(t, 1);\n  lcd.print(\" C    \");\n\n  lcd.setCursor(0, 1);\n  lcd.print(\"Hum    \");\n  lcd.print(h, 0);\n  lcd.print(\" % \");\n  lcd.print(feeling(t, h));\n  lcd.print(\"  \");\n\n  delay(2000);\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

@@ -1,0 +1,93 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 400,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 400,
+      "y": -142,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "ultrasonic1",
+      "type": "ultrasonic",
+      "x": 534,
+      "y": -126,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    [
+      "uno1:5V",
+      "breadboard1:tp.1",
+      "#e0524b"
+    ],
+    [
+      "uno1:GND.1",
+      "breadboard1:tn.1",
+      "#1d2126"
+    ],
+    [
+      "servo1:GND",
+      "breadboard1:tn.2",
+      "#1d2126"
+    ],
+    [
+      "servo1:V+",
+      "breadboard1:tp.2",
+      "#e0524b"
+    ],
+    [
+      "servo1:SIG",
+      "uno1:6",
+      "#f0a13c"
+    ],
+    [
+      "breadboard1:tp.13",
+      "ultrasonic1:VCC",
+      "#e0524b"
+    ],
+    [
+      "uno1:9",
+      "ultrasonic1:TRIG",
+      "#4d9bff"
+    ],
+    [
+      "uno1:8",
+      "ultrasonic1:ECHO",
+      "#2fbc57"
+    ],
+    [
+      "breadboard1:tn.11",
+      "ultrasonic1:GND",
+      "#1d2126"
+    ]
+  ],
+  "sketches": {
+    "uno1": "#include <Servo.h>\n\nconst int TRIG = 9;\nconst int ECHO = 8;\nconst int SERVO_PIN = 6;\n\nconst int CLOSED = 90;\nconst int OPEN = 10;\nconst int NEAR_CM = 20;\n\nServo lid;\nbool isOpen = false;\nunsigned long lastSeen = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  moveLid(CLOSED);\n}\n\nvoid moveLid(int angle) {\n  lid.attach(SERVO_PIN);\n  lid.write(angle);\n  delay(600);\n  lid.detach();\n}\n\nlong distance() {\n  digitalWrite(TRIG, LOW);\n  delayMicroseconds(3);\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 25000);\n  return time / 58;\n}\n\nvoid loop() {\n  long cm = distance();\n  bool hand = cm > 0 && cm < NEAR_CM;\n\n  Serial.print(cm);\n  Serial.print(\" cm\");\n\n  if (hand) {\n    lastSeen = millis();\n    if (!isOpen) {\n      Serial.print(\"  open\");\n      moveLid(OPEN);\n      isOpen = true;\n    }\n  }\n\n  if (isOpen && millis() - lastSeen > 3000) {\n    Serial.print(\"  close\");\n    moveLid(CLOSED);\n    isOpen = false;\n  }\n\n  Serial.println();\n  delay(150);\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}

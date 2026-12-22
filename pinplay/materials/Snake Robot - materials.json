@@ -1,0 +1,111 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "bb_mini1",
+      "type": "bb_mini",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "nano1",
+      "type": "nano",
+      "x": 314,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 0,
+      "y": 258,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo2",
+      "type": "servo",
+      "x": 162,
+      "y": 258,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo3",
+      "type": "servo",
+      "x": 324,
+      "y": 258,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo4",
+      "type": "servo",
+      "x": 486,
+      "y": 258,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo5",
+      "type": "servo",
+      "x": 648,
+      "y": 258,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo6",
+      "type": "servo",
+      "x": 0,
+      "y": 414,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo7",
+      "type": "servo",
+      "x": 162,
+      "y": 414,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo8",
+      "type": "servo",
+      "x": 324,
+      "y": 414,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "battery1",
+      "type": "battery",
+      "x": 486,
+      "y": 414,
+      "rot": 0,
+      "props": {
+        "cells": 4
+      }
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "nano1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "nano1": "code"
+  },
+  "libraries": [
+    {
+      "name": "Adafruit_PWMServoDriver",
+      "desc": "Stand-in for the PCA9685 board: the servos are on the Arduino pins",
+      "code": "#include <Servo.h>\n\nconst int SERVO_COUNT = 8;\nconst int SERVO_PINS[SERVO_COUNT] = {2, 3, 4, 5, 6, 7, 8, 9};\nServo boardServos[SERVO_COUNT];\n\nclass Adafruit_PWMServoDriver {\n public:\n  void begin() {\n    for (int i = 0; i < SERVO_COUNT; i++) {\n      boardServos[i].attach(SERVO_PINS[i]);\n      boardServos[i].write(90);\n    }\n  }\n  void setOscillatorFrequency(long speed) {\n  }\n  void setPWMFreq(int speed) {\n  }\n  void writeMicroseconds(int channel, int pulse) {\n    int angle = round((pulse - 500) * 180.0 / 1900.0);\n    boardServos[channel].write(constrain(angle, 0, 180));\n  }\n};\n\nfloat sin(float x) {\n  while (x > 3.14159265) x = x - 6.2831853;\n  while (x < -3.14159265) x = x + 6.2831853;\n  float s = x * x;\n  return x * (1 - s / 6 * (1 - s / 20 * (1 - s / 42 * (1 - s / 72 * (1 - s / 110)))));\n}\n\nfloat cos(float x) {\n  return sin(x + 1.5707963);\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{{HEAD}}
+<body class="home">
+<header data-lv="1"><div class="top"><a class="logo" href="index.html">{{LOGO}}<span>ElectroGuide</span></a><nav aria-label="Ranks" data-ta="aria-label">{{NAV}}</nav><div data-langmenu></div></div>
+<div class="hero"><div><h1 data-t>Watch every wire. Then build it.</h1><p data-t>{{COUNT}} electronics projects with a 3D animation for each wire, screw and click. Free, no login.</p><a class="go" href="projects/traffic-light-system.html" id="go" data-t>Start with the traffic light</a></div>
+<div class="show"><div id="stage"><canvas id="view" aria-label="A hand connects a small traffic light, wire by wire" data-ta="aria-label"></canvas><div id="labels"></div><div id="screen" hidden></div></div><p class="capline" id="cap"></p></div></div></header>
+<section class="cont" id="cont" hidden><h2 data-t>Continue your project</h2><ul></ul></section>
+<div class="find"><label for="q" data-t>Find a project</label><input id="q" type="search" placeholder="Name or part, for example: servo" autocomplete="off" data-ta="placeholder"><p id="none" aria-live="polite"></p></div>
+<main>
+{{BANDS}}
+</main>
+<footer><p data-t><b>Your progress stays with you.</b> There is no account. The ticks and progress bars are saved only in this browser. If you clear the browser data, they are gone.</p><p data-t><b>No material? No problem.</b> Every project has two files for <a href="https://pinplay.eteamens.com" target="_blank" rel="noopener">PinPlay</a>: the finished project, or only the materials. So you can build it on your screen first. You find the files in the parts list of each project. PinPlay is a different website and has its own account.</p><p data-t>All projects use low voltage (batteries or USB). Children should build with an adult. Arduino is a trademark of Arduino S.r.l. This website is not made by Arduino.</p><button id="wipe" data-t hidden>Delete my progress</button></footer>
+<script src="data/list.js?V"></script><script src="js/store.js?V"></script><script src="js/home.js?V"></script>
+<script src="lib/three.min.js?V" defer></script><script src="lib/OrbitControls.js?V" defer></script><script src="js/models.js?V" defer></script><script src="js/screen.js?V" defer></script><script src="js/engine.js?V" defer></script><script src="js/common.js?V" defer></script><script src="data/traffic-light-system.js?V" defer></script><script src="js/hero.js?V" defer></script>
+</body>
+</html>

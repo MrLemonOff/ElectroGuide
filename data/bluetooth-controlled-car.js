@@ -1,0 +1,22 @@
+{
+const C = KIT.car();
+PROJECT(KIT.carP(C, {
+  id:"bluetooth-controlled-car", name:"Bluetooth Controlled Car", lv:3, ord:3, time:"4 hours",
+  line:"Drive your own car with your phone.",
+  lead:"Your phone sends one letter with Bluetooth: F, B, L, R or S. The car reads the letter and moves. You build the car and the radio connection.",
+  parts:[{id:"hc", n:"Bluetooth module HC-05", short:"HC-05", m:"hc05", w:"The radio. It works with **Android** phones. iPhones cannot use the HC-05."}, KIT.P.res("1k", "1", "Colours: brown, black, red."), KIT.P.res("2k", "1", "Colours: red, black, red. Two resistors of 1 k in one line also work."), {id:"phone", n:"Android phone", short:"Android phone", m:"phone", w:"With a free app: **Serial Bluetooth Terminal**."}, KIT.P.jump("14", "8 wires pin to pin and 6 wires pin to hole.")],
+  put:{hc:{m:"hc05", h:["bb.j3"]}, r2:{m:"res", o:{v:"2k"}, h:["bb.f4", "bb.e4"]}, r1:{m:"res", o:{v:"1k"}, h:["bb.h4", "bb.h10"]}, phone:{m:"phone", at:[66, 0, 30], ry:-12, fix:1}},
+  nm:{hc:"Bluetooth module"},
+  code:{main:{file:"bluetooth_car", about:["**SoftwareSerial** makes a second serial line on A0 and A1, for the Bluetooth module.", "**F** forward, **B** back, **L** left, **R** right, **S** stop.", "If the phone sends nothing for 3 seconds, the car stops alone. So it does not run away."]}},
+  steps:[C.body, C.boards, C.motors, C.power, C.control, KIT.app(), C.test,
+    {t:"Put in the Bluetooth module", s:"Read the small names on the module. The pin **STATE** must be in hole **j3**, the pin **EN** in **j8**.", v:[-20, 44], do:[["put", "hc", "Push the six pins in the holes **j3** to **j8** of the small breadboard. The metal side looks to you.", {pins:["bb.j8"], r:18}], ["w", "bb.b2", "bb.g7", "red", "The pin **VCC** gets 5V."], ["w", "bb.b4", "bb.g6", "black", "The pin **GND** gets minus."], ["w", "uno.A0", "bb.g5", "green", "The module talks to the Arduino on this wire (**TXD**)."]]},
+    {t:"Protect the pin RXD", s:"The pin RXD wants only 3.3V, but the Arduino gives 5V. Two resistors make the voltage smaller.", v:[-20, 50], do:[["put", "r2", "Resistor **2 k** (red, black, red): one leg in **f4**, the other in **e4**, over the gap."], ["put", "r1", "Resistor **1 k** (brown, black, red): one leg in **h4**, the other in **h10**."], ["w", "uno.A1", "bb.g10", "blue", "The Arduino talks to the module on this wire."]], w:"Do not connect A1 directly to RXD."},
+    {t:"Send the real code", do:[["usb", "uno"], ...KIT.code("main"), ["unplug", "uno"], ["on", "box"], ["act", "blink", "The red light of the module blinks fast: it waits for your phone.", 4, {on:["hc", "bb"], v:[-20, 30]}]], code:"main"},
+    {t:"Connect your phone", s:"You do this pairing only one time.", do:[["phone", "pair", {}, "Open the **Bluetooth** settings of the phone. Choose **HC-05**. The PIN is **1234** (or 0000)."], ["phone", "app", {head:"Devices: HC-05, press connect", press:["S"]}, "Install the app **Serial Bluetooth Terminal**. Choose HC-05 in the app and press connect. Make 5 buttons with the letters **F, B, L, R, S**: hold a button of the app to edit it."]], fix:[["The phone does not find HC-05", "Turn the battery box off and on. Go near the car."], ["The app connects but nothing moves", "Check TXD (green to **A0**) and RXD (blue to **A1**). They are often swapped."]]},
+    {t:"Drive!", do:[["act", "drive", "Press F: forward. Press R: right. Press S: stop.", 10, {at:[20, 0, -34], r:98, v:[-16, 46]}]], ok:"The car moves when you press, and it stops with S.", fix:[["Left and right are swapped", "Swap **L** and **R** on the phone, or swap the motor wires."], ["It stops alone", "This is right: after 3 seconds without a new letter it stops. Press again."]]}],
+  more:"two LEDs as lights, or a buzzer as horn with the letter H.",
+  thumb:{show:["phone"], v:[-34, 44], z:.86},
+  acts:{blink(k, x, t) { x.set("hc", t % .4 < .2); x.tag("b", "waiting for the phone", "hc"); },
+    drive(k, x, t) { x.show("phone"); x.set("hc", 1); const a = x.E(t, 1, 3.4), h = x.E(t, 4.2, 5.4), b = x.E(t, 6, 8.4), q = t < .8 ? "S" : t < 3.6 ? "F" : t < 4 ? "S" : t < 5.6 ? "R" : t < 8.6 ? "F" : "S", H = -h * 1.3; KIT.move(x, Math.sin(-H) * 70 * b, -58 * a - Math.cos(H) * 70 * b, H, 58 * a + 26 * h + 70 * b, 58 * a - 26 * h + 70 * b); x.hand([66 + {F:0, S:0, R:7, L:-7, B:0}[q] - 3, 4 + (t % .9 < .5 ? 0 : 1.5), 30 + {F:-7, S:4, R:4, L:4, B:12}[q]], 0, 1.7); x.tag("k", q, "phone", "big"); x.tag("c", {F:"forward", S:"stop", R:"right"}[q], "uno", q == "S" ? "say" : "yes"); }}
+}));
+}

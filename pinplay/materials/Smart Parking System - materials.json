@@ -1,0 +1,79 @@
+{
+  "version": 3,
+  "app": "wok",
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 380,
+      "y": 0,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "lcd16021",
+      "type": "lcd1602",
+      "x": 0,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "servo1",
+      "type": "servo",
+      "x": 314,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle1",
+      "type": "irobstacle",
+      "x": 476,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle2",
+      "type": "irobstacle",
+      "x": 592,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle3",
+      "type": "irobstacle",
+      "x": 708,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    },
+    {
+      "id": "irobstacle4",
+      "type": "irobstacle",
+      "x": 824,
+      "y": 338,
+      "rot": 0,
+      "props": {}
+    }
+  ],
+  "wires": [],
+  "sketches": {
+    "uno1": "void setup() {\n\n}\n\nvoid loop() {\n\n}\n"
+  },
+  "blocks": {},
+  "editorModes": {
+    "uno1": "code"
+  },
+  "libraries": []
+}
